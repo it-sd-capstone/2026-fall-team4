@@ -22,6 +22,8 @@ namespace EventTicketFlow.Models
         public DateTime CreatedDate { get; set; }
         [Display(Name = "Check In Date")]
         public DateTime? CheckInDate { get; set; }
+        public int? OrderId { get; set; }
+        public Order? Order { get; set; }
 
     }
 }

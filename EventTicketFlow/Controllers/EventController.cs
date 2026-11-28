@@ -21,8 +21,7 @@ public class EventController : Controller
             return NotFound();
         }
 
-        var eventItem = await _context.Events
-            .FirstOrDefaultAsync(e => e.Id == id);
+        var eventItem = await _context.Events.FirstOrDefaultAsync(e => e.Id == id);
 
         if (eventItem == null)
         {
@@ -30,8 +29,7 @@ public class EventController : Controller
         }
 
         // Retrieve ticket pricing information associated with event
-        var ticketType = await _context.TicketTypes
-            .SingleOrDefaultAsync(t => t.EventId == id);
+        var ticketType = await _context.TicketTypes.SingleOrDefaultAsync(t => t.EventId == id);
 
         // Pass ticket pricing information from database to view
         ViewBag.TicketType = ticketType;
@@ -54,6 +52,4 @@ public class EventController : Controller
         return View(eventItem);
     }
 
-
-    
 }
