@@ -2,12 +2,12 @@
 @model EventTicketFlow.Pages.EventPages.CreateModel
 
 @{
-    ViewData["Title"] = "Create event";
+    ViewData["Title"] = "Create Event";
 }
 
 <section class="mx-auto max-w-3xl">
-    <a asp-page="./Index" class="text-sm font-medium text-(--text-muted) hover:text-(--text-main)">&larr; Back to events</a>
-    <h1 class="mt-5 mb-1 text-2xl font-semibold">Create event</h1>
+    <a asp-page="./Index" class="text-sm font-medium text-(--text-muted) hover:text-(--text-main)">&larr; Back to Events</a>
+    <h1 class="mt-5 mb-1 text-2xl font-semibold">Create Event</h1>
     <form method="post" class="mt-6 border-t border-(--border-color) pt-6">
         <div asp-validation-summary="ModelOnly" class="mb-4 text-sm text-red-300" role="alert"></div>
         <partial name="_EventFields" for="Event" />
