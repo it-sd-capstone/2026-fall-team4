@@ -1,0 +1,129 @@
+﻿@model EventTicketFlow.Models.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/event-details.css" asp-append-version="true" />
+}
+
+<div class="event-details-page">
+
+    <div class="event-header">
+        <h1>Order Confirmation</h1>
+        <p class="text-success">Your order has been placed successfully!</p>
+    </div>
+
+    <section class="event-information">
+
+        <h2>Customer Information</h2>
+
+        <div class="detail-row">
+            <p class="detail-label">First Name</p>
+            <p>@Model.FirstName</p>
+        </div>
+
+        <div class="detail-row">
+            <p class="detail-label">Last Name</p>
+            <p>@Model.LastName</p>
+        </div>
+
+        <div class="detail-row">
+            <p class="detail-label">Address</p>
+            <p>@Model.Address</p>
+        </div>
+
+        <div class="detail-row">
+            <p class="detail-label">City</p>
+            <p>@Model.City</p>
+        </div>
+
+        <div class="detail-row">
+            <p class="detail-label">State</p>
+            <p>@Model.State</p>
+        </div>
+
+        <div class="detail-row">
+            <p class="detail-label">Zip Code</p>
+            <p>@Model.Zip</p>
+        </div>
+
+        <div class="detail-row">
+            <p class="detail-label">Phone Number</p>
+            <p>@Model.PhoneNumber</p>
+        </div>
+
+        <div class="detail-row">
+            <p class="detail-label">Email</p>
+            <p>@Model.Email</p>
+        </div>
+
+    </section>
+
+    <br />
+
+    <section class="event-information">
+
+        <h2>Order Summary</h2>
+
+        <div class="detail-row">
+            <p class="detail-label">Quantity</p>
+            <p>@Model.Quantity</p>
+        </div>
+
+        <div class="detail-row">
+            <p class="detail-label">VIP Access</p>
+            <p>@(Model.IsVip ? "Yes" : "No")</p>
+        </div>
+
+        <div class="detail-row">
+            <p class="detail-label">Fast Track</p>
+            <p>@(Model.IsFastTrack ? "Yes" : "No")</p>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.DiscountCode))
+        {
+            <div class="detail-row">
+                <p class="detail-label">Discount Code</p>
+                <p>@Model.DiscountCode</p>
+            </div>
+        }
+
+        <div class="detail-row">
+            <p class="detail-label">Total Cost</p>
+            <p>@Model.TotalCost.ToString("C")</p>
+        </div>
+
+    </section>
+
+    <br />
+
+    <section class="event-information">
+
+        <h2>Payment Information</h2>
+
+        <div class="detail-row">
+            <p class="detail-label">Card Number</p>
+            <p>**** **** **** @Model.CardNumber[^4..]</p>
+        </div>
+
+        <div class="detail-row">
+            <p class="detail-label">Expiration Date</p>
+            <p>@Model.ExpirationDate.ToShortDateString()</p>
+        </div>
+
+    </section>
+
+    <br />
+
+    <div class="event-information">
+        <h2>Thank You!</h2>
+        <p>
+            Your ticket purchase has been completed and recorded successfully.
+            Please retain this confirmation for your records.
+        </p>
+    </div>
+
+</div>

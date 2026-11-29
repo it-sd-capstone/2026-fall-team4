@@ -238,6 +238,16 @@ a:not(.brand-logo):not(.nav-link):not(.btn):not(.footer-link):hover {
     line-height: 1;
 }
 
+.form-control.input-validation-error {
+    border-color: var(--danger-color) !important;
+    background-color: rgba(239, 68, 68, 0.15) !important;
+}
+
+.field-validation-error {
+    color: red;
+    font-weight: bold;
+}
+
 /* ==========================================================================
    5. Sticky Site Footer
    ========================================================================== */

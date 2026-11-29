@@ -2,12 +2,14 @@
 using EventTicketFlow.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using EventTicketFlow.Services;
 
 namespace EventTicketFlow.Controllers
 
 {
     public class CheckoutController : Controller
     {
+
         private readonly AppDbContext _context;
 
         public CheckoutController(AppDbContext context)
@@ -15,8 +17,9 @@ namespace EventTicketFlow.Controllers
             _context = context;
         }
 
+        // Bring in information from Event details into order checkout screen and add up totals
         [HttpPost]
-        public async Task<IActionResult> Index(int eventId, int quantity, bool isVip, bool isFastTrack, string? DiscountCode)
+        public async Task<IActionResult> Index(int eventId, int quantity, bool isVip, bool isFastTrack, string? discountCode)
         {
             var ticketType = await _context.TicketTypes.SingleAsync(e => e.EventId == eventId);
 
@@ -41,10 +44,89 @@ namespace EventTicketFlow.Controllers
                 Quantity = quantity,
                 IsVip = isVip,
                 IsFastTrack = isFastTrack,
-                TotalCost = totalCost
+                TotalCost = totalCost,
+                DiscountCode = discountCode
             };
 
             return View(checkout);
+        }
+
+        // Verify all fields on checkout screen are valid and place order
+        [HttpPost]
+        public async Task<IActionResult> PlaceOrder(CheckoutViewModel model)
+        {
+            // Check all [Required] attributes
+            if (!ModelState.IsValid)
+            {
+                return View("Index", model);
+            }
+
+            // Expiration Date Validation
+            if (model.ExpirationDate < DateTime.Today)
+            {
+                ModelState.AddModelError(nameof(model.ExpirationDate),"The card has expired.");
+            }
+
+            // CVV code validation
+            if (model.CVV.Length < 3 || model.CVV.Length >4)
+            {
+                ModelState.AddModelError(nameof(model.CVV),"CVV must be 3 or 4 digits.");
+            }
+
+            // If any validation failed, return to checkout page
+            if (!ModelState.IsValid)
+            {
+                return View("Index", model);
+            }
+
+            // Look for existing customer by email
+            var customer = await _context.Customers.FirstOrDefaultAsync(c => c.Email == model.Email);
+
+            // Create customer if none found
+            if (customer == null)
+            {
+
+                customer = new Customer
+                {
+                    FirstName = model.FirstName,
+                    LastName = model.LastName,
+                    Address = model.Address,
+                    City = model.City,
+                    State = model.State,
+                    Zip = model.Zip,
+                    PhoneNumber = model.PhoneNumber,
+                    Email = model.Email,
+                    CheckinUuid = Guid.NewGuid()
+                };
+
+                _context.Customers.Add(customer);
+                await _context.SaveChangesAsync();
+            }
+
+            // Create purchased ticket
+            var purchasedTicket = new PurchasedTicket
+            {
+                CustomerId = customer.Id,
+                TicketTypeId = model.TicketTypeId,
+                Quantity = model.Quantity,
+                IsVip = model.IsVip,
+                IsFastTrack = model.IsFastTrack,
+                TotalCost = model.TotalCost,
+                CreatedDate = DateTime.Now,
+                CheckinUUID = customer.CheckinUuid
+            };
+
+            _context.PurchasedTickets.Add(purchasedTicket);
+            await _context.SaveChangesAsync();
+
+            return View("Confirmation", model);
+        }
+
+        // Redirect user if Confirmation page is attempted to be accessed directly
+        [HttpGet]
+        public IActionResult Confirmation()
+        {
+            return RedirectToAction("Index", "Home");
         }
     }
 }
