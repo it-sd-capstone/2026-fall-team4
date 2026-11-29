@@ -45,8 +45,12 @@ namespace EventTicketFlow.Controllers
                 IsVip = isVip,
                 IsFastTrack = isFastTrack,
                 TotalCost = totalCost,
-                DiscountCode = discountCode
+                DiscountCode = discountCode,
+                RecaptchaSiteKey = Environment.GetEnvironmentVariable("RECAPTCHA_SITE_KEY") ?? ""
             };
+
+            // Get reCAPTCHA site key from .env file
+            ViewBag.SiteKey = Environment.GetEnvironmentVariable("RECAPTCHA_SITE_KEY");
 
             return View(checkout);
         }
@@ -55,9 +59,37 @@ namespace EventTicketFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> PlaceOrder(CheckoutViewModel model)
         {
+            // Populate reCAPTCHA site key
+            model.RecaptchaSiteKey = Environment.GetEnvironmentVariable("RECAPTCHA_SITE_KEY") ?? "";
+
             // Check all [Required] attributes
             if (!ModelState.IsValid)
             {
+                return View("Index", model);
+            }
+            
+            // reCAPTCHA validation
+            string token = Request.Form["g-recaptcha-response"]!;
+
+            if (string.IsNullOrWhiteSpace(token))
+            {
+                ModelState.AddModelError(string.Empty, "Please complete the reCAPTCHA verification.");
+
+                return View("Index", model);
+            }
+
+            using var client = new HttpClient();
+
+            var secretKey = Environment.GetEnvironmentVariable("RECAPTCHA_SECRET_KEY");
+
+            var response = await client.PostAsync($"https://www.google.com/recaptcha/api/siteverify?secret={secretKey}&response={token}", null);
+
+            var responseString = await response.Content.ReadAsStringAsync();
+
+            if (!responseString.Contains("\"success\": true"))
+            {
+                ModelState.AddModelError(string.Empty,"reCAPTCHA verification failed.");
+
                 return View("Index", model);
             }
 

@@ -55,5 +55,6 @@ namespace EventTicketFlow.Models
         public string CVV { get; set; } = string.Empty;
         [Display(Name = "Discount Code")]
         public string DiscountCode {  get; set; } = string.Empty;
+        public string RecaptchaSiteKey { get; set; } = string.Empty;
     }
 }

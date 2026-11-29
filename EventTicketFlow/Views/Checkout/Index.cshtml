@@ -140,6 +140,8 @@
                 <p asp-validation-for="CVV" class="text-danger"></p>
             </div>
 
+            <div class="g-recaptcha" data-sitekey="@Model.RecaptchaSiteKey"></div>
+
         </section>
 
         <button type="submit" class="purchase-button">Place Order</button>
@@ -153,4 +155,6 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
+    <script src="https://www.google.com/recaptcha/api.js"async defer></script>
 }
