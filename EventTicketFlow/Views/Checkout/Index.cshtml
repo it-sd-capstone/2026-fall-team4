@@ -13,6 +13,7 @@
 
     <div class="event-header">
         <h1>Checkout</h1>
+        <h2>@Model.EventName</h2>
     </div>
 
     <form asp-action="PlaceOrder" method="post">
@@ -23,6 +24,7 @@
         <input asp-for="IsVip" type="hidden" />
         <input asp-for="IsFastTrack" type="hidden" />
         <input asp-for="TotalCost" type="hidden" />
+        <input asp-for="EventName" type="hidden" />
 
         <div asp-validation-summary="All" class="text-danger"></div>
 

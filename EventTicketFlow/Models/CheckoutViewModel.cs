@@ -16,6 +16,7 @@ namespace EventTicketFlow.Models
         public bool IsFastTrack { get; set; }
         [Required]
         public decimal TotalCost { get; set; }
+        public string EventName { get; set; } = string.Empty;
 
         // Customer Information
 

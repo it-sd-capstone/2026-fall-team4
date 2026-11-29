@@ -22,6 +22,7 @@ namespace EventTicketFlow.Controllers
         public async Task<IActionResult> Index(int eventId, int quantity, bool isVip, bool isFastTrack, string? discountCode)
         {
             var ticketType = await _context.TicketTypes.SingleAsync(e => e.EventId == eventId);
+            var eventInfo = await _context.Events.SingleAsync(e => e.Id == eventId);
 
             decimal totalCost = ticketType.GeneralPrice;
 
@@ -45,6 +46,7 @@ namespace EventTicketFlow.Controllers
                 IsVip = isVip,
                 IsFastTrack = isFastTrack,
                 TotalCost = totalCost,
+                EventName = eventInfo.EventName,
                 DiscountCode = discountCode,
                 RecaptchaSiteKey = Environment.GetEnvironmentVariable("RECAPTCHA_SITE_KEY") ?? ""
             };
