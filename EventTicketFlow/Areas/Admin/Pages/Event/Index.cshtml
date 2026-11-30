@@ -12,7 +12,7 @@
         event</a>
     </div>
     <form method="get" class="mb-6 flex flex-wrap items-center gap-4" role="search">
-        <label for="search" class="font-medium">Search events</label>
+        <label for="search" class="font-medium">Search Events</label>
         <input id="search" name="search" type="search" value="@Model.Search" placeholder="Search by event name"
                class="rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 text-(--text-main)" />
         <button type="submit"
@@ -56,7 +56,7 @@
                         <td>
                             <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
                             <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
-                            <a asp-page="./CheckIn" asp-route-id="@item.Id">Check in</a> |
+                            <a asp-page="./CheckIn" asp-route-id="@item.Id">Check In</a> |
                             <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
                         </td>
                     </tr>

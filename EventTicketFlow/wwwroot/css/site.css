@@ -685,6 +685,13 @@ a:not(.brand-logo):not(.nav-link):not(.btn):not(.footer-link):not(.text-white):v
     font: inherit;
 }
 
-    .btn-link:hover {
-        color: var(--link-hover);
-    }
+.btn-link:hover {
+    color: var(--link-hover);
+}
+
+.form-hint {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    margin-top: 0.35rem;
+    line-height: 1.4;
+}
