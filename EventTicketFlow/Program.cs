@@ -18,6 +18,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddTransient<TestDataService>();
 builder.Services.AddTransient<EventService>();
+builder.Services.AddTransient<DiscountService>();
 builder.Services.AddTransient<IEmailSender, SmtpEmailSender>();
 builder.Services.AddTransient<NotificationEmailService>();
 
@@ -123,6 +124,7 @@ using (var scope = app.Services.CreateScope())
     {
         var testDataService = scope.ServiceProvider.GetRequiredService<TestDataService>();
         testDataService.PopulateTestData();
+        testDataService.PopulateDiscounts();
     }
 }
 
