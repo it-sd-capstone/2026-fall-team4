@@ -6,6 +6,7 @@
     --primary-hover: #1d4ed8;
     --bg-body: #0f172a;
     --bg-surface: #1e293b;
+    --bg-card: #1e293b;
     --text-main: #f8fafc;
     --text-muted: #94a3b8;
     --border-color: #334155;
@@ -15,8 +16,10 @@
     --alert-danger-text: #fca5a5;
     --alert-success-text: #86efac;
     --alert-warning-text: #fde047;
+    --alert-info-text: #7dd3fc;
     --link-color: #60a5fa;
     --link-hover: #93c5fd;
+    --alert-info-text: #7dd3fc;
 }
 
 [data-theme="light"] {
@@ -24,6 +27,7 @@
     --primary-hover: #1d4ed8;
     --bg-body: #f8fafc;
     --bg-surface: #ffffff;
+    --bg-card: #ffffff;
     --text-main: #0f172a;
     --text-muted: #475569;
     --border-color: #cbd5e1;
@@ -33,8 +37,10 @@
     --alert-danger-text: #991b1b;
     --alert-success-text: #166534;
     --alert-warning-text: #92400e;
+    --alert-info-text: #075985;
     --link-color: #1d4ed8;
     --link-hover: #1e40af;
+    --alert-info-text: #075985;
 }
 
 html {
@@ -70,17 +76,18 @@ body {
         color 0.2s ease;
 }
 
-/* Theme-Aware Content Links (Excludes Navbar, Buttons, and Footer Links) */
-a:not(.brand-logo):not(.nav-link):not(.btn):not(.footer-link) {
+/* Theme-Aware Content Links (Excludes Navbar, Buttons, Footer Links, and Tailwind Button-Links) */
+a:not(.brand-logo):not(.nav-link):not(.btn):not(.footer-link):not(.text-white),
+a:not(.brand-logo):not(.nav-link):not(.btn):not(.footer-link):not(.text-white):visited {
     color: var(--link-color);
     text-decoration: underline;
     text-underline-offset: 3px;
     transition: color 0.2s ease;
 }
 
-a:not(.brand-logo):not(.nav-link):not(.btn):not(.footer-link):hover {
-    color: var(--link-hover);
-}
+    a:not(.brand-logo):not(.nav-link):not(.btn):not(.footer-link):not(.text-white):hover {
+        color: var(--link-hover);
+    }
 
 /* Accessible Focus States */
 .btn:focus,
@@ -210,6 +217,34 @@ a:not(.brand-logo):not(.nav-link):not(.btn):not(.footer-link):hover {
     font-size: 0.95rem;
     border: 1px solid transparent;
 }
+
+.alert {
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    border: 1px solid transparent;
+}
+
+.alert-info {
+    background-color: rgba(14, 165, 233, 0.15);
+    border-color: #0ea5e9;
+    color: var(--alert-info-text);
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--link-color);
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+}
+
+    .btn-link:hover {
+        color: var(--link-hover);
+    }
 
 .alert-danger {
     background-color: rgba(239, 68, 68, 0.15);
@@ -405,6 +440,43 @@ a:not(.brand-logo):not(.nav-link):not(.btn):not(.footer-link):hover {
         transform 0.1s ease;
 }
 
+/* Scaffolded Identity Action Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary,
+.btn-primary:visited {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    color: #ffffff;
+}
+
+.btn-danger,
+.btn-danger:visited {
+    background-color: var(--danger-color);
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    opacity: 0.9;
+    color: #ffffff;
+}
+
 .btn-primary-full:hover {
     background-color: var(--primary-hover);
 }
@@ -493,7 +565,7 @@ a:not(.brand-logo):not(.nav-link):not(.btn):not(.footer-link):hover {
     flex-direction: column;
     gap: 0.5rem;
     padding: 1.5rem;
-    background-color: var(--bg-card);
+    background-color: var(--bg-surface);
 }
 
 .big-card-info h2 {
@@ -601,4 +673,25 @@ a:not(.brand-logo):not(.nav-link):not(.btn):not(.footer-link):hover {
     margin-top: 2.5rem;
     color: var(--text-muted);
     font-size: 0.9rem;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--link-color);
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+}
+
+.btn-link:hover {
+    color: var(--link-hover);
+}
+
+.form-hint {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    margin-top: 0.35rem;
+    line-height: 1.4;
 }
