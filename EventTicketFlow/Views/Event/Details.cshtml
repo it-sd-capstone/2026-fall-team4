@@ -11,7 +11,7 @@
 
 @section Styles
 {
-    <link rel="stylesheet"href="~/css/event-details.css"asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/event-details.css" asp-append-version="true" />
 }
 
 <!-- Event header -->
@@ -29,7 +29,7 @@
 
         <div class="event-date-range">
             Event Start @Model.OpenDate.ToString("MMMM dd, yyyy h:mm tt")
-            &nbsp;&nbsp;|&nbsp;&nbsp; 
+            &nbsp;&nbsp;|&nbsp;&nbsp;
             Event End @Model.CloseDate.ToString("MMMM dd, yyyy h:mm tt")
         </div>
 
@@ -88,16 +88,13 @@
 
             <div class="ticket-option">
 
-                <p class="ticket-option-title">Quantity</p>
+                <input type="hidden" name="EventId" value="@Model.Id" />
+                <input type="hidden" name="DiscountCode" id="appliedDiscountCode" />
 
                 <input id="quantity" name="Quantity" class="ticket-price" type="number" min="0" max="@ticketsRemaining" value="0" step="1" inputmode="numeric"/>
 
-            </div>
 
-            <div class="ticket-option">
-                <p class="ticket-option-title">General Admission</p>
-                <p class="ticket-price">@ticketType?.GeneralPrice.ToString("C")</p>
-            </div>
+                <div class="ticket-option">
 
             <div class="ticket-addon">
             <div class="ticket-option">
@@ -135,7 +132,10 @@
                 <p id="discountMessage" class="discount-message" aria-live="polite"></p>
             </div>
 
-            <hr />
+                <div class="ticket-option">
+                    <p class="ticket-option-title">General Admission</p>
+                    <p class="ticket-price">@ticketType?.GeneralPrice.ToString("C")</p>
+                </div>
 
             <div class="ticket-option" id="discountRow" hidden>
                 <span>Discount (<span id="discountPercent"></span>%)</span>
@@ -146,7 +146,49 @@
                 <span>Total Cost</span>
                 <span id="totalCost">@ticketType?.GeneralPrice.ToString("C")</span>
 
-            </div>
+                        <p class="ticket-option-title">VIP Access</p>
+                        <p class="ticket-price">(+@ticketType?.VipPrice.ToString("C") per ticket)</p>
+                    </div>
+                    <p id="vipHelp" class="ticket-option-help">
+                        This option grants VIP entrance's and has a premium viewing/seating seciton!
+                    </p>
+                </div>
+
+                <div class="ticket-addon">
+                    <div class="ticket-option">
+                        <input type="checkbox" id="fastTrackCheckbox" name="IsFastTrack" value="true"
+                               aria-describedby="fastTrackHelp" />
+                        <p class="ticket-option-title">Fast Track</p>
+                        <p class="ticket-price">(+@ticketType?.FastTrackPrice.ToString("C") per ticket)</p>
+                    </div>
+                    <p id="fastTrackHelp" class="ticket-option-help">
+                        This option allows you to skip the regular lines for the main event and for any consessions!
+                    </p>
+                </div>
+
+                <div class="discount-option">
+                    <label for="discountCode" class="ticket-option-title">Discount Code</label>
+
+                    <div class="discount-row">
+                        <input id="discountCode" type="text" maxlength="50" autocomplete="off" placeholder="Enter code" />
+                        <button type="button" id="applyDiscountButton">Apply</button>
+                    </div>
+
+                    <p id="discountMessage" class="discount-message" aria-live="polite"></p>
+                </div>
+
+                <hr />
+
+                <div class="ticket-option" id="discountRow" hidden>
+                    <span>Discount (<span id="discountPercent"></span>%)</span>
+                    <span id="discountAmount"></span>
+                </div>
+
+                <div class="ticket-option">
+                    <span>Total Cost</span>
+                    <span id="totalCost">@ticketType?.GeneralPrice.ToString("C")</span>
+
+                </div>
 
                 <button type="submit" id="purchaseButton" class="purchase-button">Purchase Tickets</button>
 
@@ -159,9 +201,9 @@
     @if (User.IsInRole("Admin") || User.IsInRole("EventManager"))
     {
         <div class="page-links">
-        <a asp-area="Admin"
-           asp-page="/Event/Edit"
-           asp-route-id="@Model.Id">Edit Event</a>
+            <a asp-area="Admin"
+               asp-page="/Event/Edit"
+               asp-route-id="@Model.Id">Edit Event</a>
         </div>
     }
 
@@ -197,20 +239,17 @@
         const fastTrackPrice = @((ticketType?.FastTrackPrice ?? 0).ToString(System.Globalization.CultureInfo.InvariantCulture));
 
         // fucntion to calculate total price, track quantity that can be purchased, and adjust purchase button state
-        function calculateTotal()
-        {
+        function calculateTotal() {
             let quantity = parseInt(quantityInput.value) || 0;
 
             // Prevent quantity from going higher than available when typed
-            if (quantity > ticketsRemaining) 
-            {
+            if (quantity > ticketsRemaining) {
                 quantity = ticketsRemaining;
                 quantityInput.value = ticketsRemaining;
             }
 
             // Prevent negative quantities to be typed in
-            if (quantity < 0)
-            {
+            if (quantity < 0) {
                 quantity = 0;
                 quantityInput.value = 0;
             }
@@ -218,13 +257,11 @@
             // Calculate total based on selections
             let ticketPrice = basePrice;
 
-            if (vipCheckbox.checked)
-            {
+            if (vipCheckbox.checked) {
                 ticketPrice += vipPrice;
             }
 
-            if (fastTrackCheckbox.checked)
-            {
+            if (fastTrackCheckbox.checked) {
                 ticketPrice += fastTrackPrice;
             }
 
@@ -248,22 +285,19 @@
             totalCost.innerText = '$' + total.toFixed(2);
 
             // Purchase button state management
-            if (ticketsRemaining <= 0)
-            {
+            if (ticketsRemaining <= 0) {
                 purchaseButton.disabled = true;
                 purchaseButton.textContent = 'Sold Out';
                 purchaseButton?.classList.add('sold-out-button');
                 purchaseButton.classList.remove('quantity-required-button');
             }
-            else if (quantity < 1)
-            {
+            else if (quantity < 1) {
                 purchaseButton.disabled = true;
                 purchaseButton.textContent = 'Select Quantity';
                 purchaseButton.classList.remove('sold-out-button');
                 purchaseButton.classList.add('quantity-required-button');
             }
-            else
-            {
+            else {
                 purchaseButton.disabled = false;
                 purchaseButton.textContent = 'Purchase Tickets';
                 purchaseButton.classList.remove('sold-out-button');
@@ -311,10 +345,8 @@
         }
 
         // Prevents users from typing harmful factors
-        quantityInput.addEventListener('keydown', function (event)
-        {
-            if (['-', '.', '+', 'e', 'E'].includes(event.key))
-            {
+        quantityInput.addEventListener('keydown', function (event) {
+            if (['-', '.', '+', 'e', 'E'].includes(event.key)) {
                 event.preventDefault();
             }
         });

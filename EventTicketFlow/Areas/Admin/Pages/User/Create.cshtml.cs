@@ -29,7 +29,9 @@ public class CreateModel : PageModel
         [Display(Name = "Email")]
         public string Email { get; set; } = string.Empty;
 
+        [Required]
         [Phone]
+        [RegularExpression(@"^(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$", ErrorMessage = "Enter a valid US phone number.")]
         [Display(Name = "Phone Number")]
         public string? PhoneNumber { get; set; }
 

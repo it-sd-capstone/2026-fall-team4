@@ -33,8 +33,9 @@ public class EditModel : PageModel
         [Display(Name = "Email")]
         public string Email { get; set; } = string.Empty;
 
-        [Phone]
-        [Display(Name = "Phone Number")]
+        [Required]
+        [RegularExpression(@"^(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$", ErrorMessage = "Enter a valid US phone number.")]
+        [Display(Name = "Phone number")]
         public string? PhoneNumber { get; set; }
 
         [Display(Name = "Permissions")]
