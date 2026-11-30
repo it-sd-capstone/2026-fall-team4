@@ -12,15 +12,14 @@
         event</a>
     </div>
     <form method="get" class="mb-6 flex flex-wrap items-center gap-4" role="search">
-        <label for="search" class="font-medium">Search events</label>
+        <label for="search" class="font-medium">Search Events</label>
         <input id="search" name="search" type="search" value="@Model.Search" placeholder="Search by event name"
                class="rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 text-(--text-main)" />
         <button type="submit"
                 class="cursor-pointer rounded border-0 bg-(--primary-color) px-5 py-2 font-semibold text-white">Search</button>
     </form>
     <div class="overflow-x-auto border-t border-(--border-color)">
-        <table
-            class="w-full border-collapse text-left text-sm [&_th]:border-b [&_th]:border-(--border-color) [&_th]:px-3 [&_th]:py-3 [&_th]:font-medium [&_th]:text-(--text-muted) [&_td]:border-b [&_td]:border-(--border-color) [&_td]:px-3 [&_td]:py-3 [&_a]:text-blue-300 [&_a:hover]:text-white">
+        <table class="w-full border-collapse text-left text-sm [&_th]:border-b [&_th]:border-(--border-color) [&_th]:px-3 [&_th]:py-3 [&_th]:font-medium [&_th]:text-(--text-muted) [&_td]:border-b [&_td]:border-(--border-color) [&_td]:px-3 [&_td]:py-3 [&_a]:text-(--link-color) [&_a:hover]:text-(--link-hover)">
             <thead>
                 <tr>
                     <th>
@@ -57,7 +56,7 @@
                         <td>
                             <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
                             <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
-                            <a asp-page="./CheckIn" asp-route-id="@item.Id">Check in</a> |
+                            <a asp-page="./CheckIn" asp-route-id="@item.Id">Check In</a> |
                             <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
                         </td>
                     </tr>

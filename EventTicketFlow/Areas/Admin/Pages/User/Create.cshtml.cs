@@ -30,8 +30,9 @@ public class CreateModel : PageModel
         public string Email { get; set; } = string.Empty;
 
         [Required]
+        [Phone]
         [RegularExpression(@"^(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$", ErrorMessage = "Enter a valid US phone number.")]
-        [Display(Name = "Phone number")]
+        [Display(Name = "Phone Number")]
         public string? PhoneNumber { get; set; }
 
         [Required]
@@ -41,7 +42,7 @@ public class CreateModel : PageModel
         [Required]
         [DataType(DataType.Password)]
         [Compare(nameof(Password))]
-        [Display(Name = "Confirm password")]
+        [Display(Name = "Confirm Password")]
         public string ConfirmPassword { get; set; } = string.Empty;
 
         [Display(Name = "Permissions")]

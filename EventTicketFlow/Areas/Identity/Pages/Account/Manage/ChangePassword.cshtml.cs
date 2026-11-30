@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 using EventTicketFlow.Data;
+using EventTicketFlow.Services;
 
 namespace EventTicketFlow.Areas.Identity.Pages.Account.Manage;
 
@@ -17,15 +18,18 @@ public class ChangePasswordModel : PageModel
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly ILogger<ChangePasswordModel> _logger;
+    private readonly NotificationEmailService _notifications;
 
     public ChangePasswordModel(
         UserManager<ApplicationUser> userManager,
         SignInManager<ApplicationUser> signInManager,
-        ILogger<ChangePasswordModel> logger)
+        ILogger<ChangePasswordModel> logger,
+        NotificationEmailService notifications)
     {
         _userManager = userManager;
         _signInManager = signInManager;
         _logger = logger;
+        _notifications = notifications;
     }
 
     /// <summary>
@@ -54,7 +58,7 @@ public class ChangePasswordModel : PageModel
         /// </summary>
         [Required]
         [DataType(DataType.Password)]
-        [Display(Name = "Current password")]
+        [Display(Name = "Current Password")]
         public string OldPassword { get; set; } = default!;
 
         /// <summary>
@@ -64,7 +68,7 @@ public class ChangePasswordModel : PageModel
         [Required]
         [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
         [DataType(DataType.Password)]
-        [Display(Name = "New password")]
+        [Display(Name = "New Password")]
         public string NewPassword { get; set; } = default!;
 
         /// <summary>
@@ -72,7 +76,7 @@ public class ChangePasswordModel : PageModel
         ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
         [DataType(DataType.Password)]
-        [Display(Name = "Confirm new password")]
+        [Display(Name = "Confirm New Password")]
         [Compare("NewPassword", ErrorMessage = "The new password and confirmation password do not match.")]
         public string? ConfirmPassword { get; set; }
     }
@@ -118,6 +122,11 @@ public class ChangePasswordModel : PageModel
         }
 
         await _signInManager.RefreshSignInAsync(user);
+        var email = await _userManager.GetEmailAsync(user);
+        if (!string.IsNullOrEmpty(email))
+        {
+            await _notifications.SendPasswordChangedAsync(email);
+        }
         _logger.LogInformation("User changed their password successfully.");
         StatusMessage = "Your password has been changed.";
 

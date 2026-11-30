@@ -1,11 +1,11 @@
 @page
 @model EventTicketFlow.Areas.Admin.Pages.User.EditModel
 @{
-    ViewData["Title"] = "Edit user";
+    ViewData["Title"] = "Edit User";
 }
 <section class="mx-auto max-w-3xl">
-    <a asp-page="./Index" class="text-sm font-medium text-(--text-muted) hover:text-(--text-main)">&larr; Back to users</a>
-    <h1 class="mt-5 mb-1 text-2xl font-semibold">Edit user</h1>
+    <a asp-page="./Index" class="text-sm font-medium text-(--text-muted) hover:text-(--text-main)">&larr; Back to Users</a>
+    <h1 class="mt-5 mb-1 text-2xl font-semibold">Edit User</h1>
     <form method="post" class="mt-6 border-t border-(--border-color) pt-6">
         <div asp-validation-summary="ModelOnly" class="mb-4 text-sm text-red-300" role="alert"></div>
         <input type="hidden" asp-for="Input.Id" />
@@ -44,7 +44,7 @@
         </div>
         <p class="mt-4 text-sm text-(--text-muted)">Changing the email address also updates the username and requires the new address to be confirmed.</p>
         <div class="mt-8 flex flex-wrap items-center gap-4 border-t border-(--border-color) pt-6">
-            <button type="submit" class="cursor-pointer rounded border-0 bg-(--primary-color) px-5 py-2 font-semibold text-white hover:bg-(--primary-hover)">Save changes</button>
+            <button type="submit" class="cursor-pointer rounded border-0 bg-(--primary-color) px-5 py-2 font-semibold text-white hover:bg-(--primary-hover)">Save Changes</button>
             <a asp-page="./Index" class="text-sm font-medium text-(--text-muted) hover:text-(--text-main)">Cancel</a>
         </div>
     </form>

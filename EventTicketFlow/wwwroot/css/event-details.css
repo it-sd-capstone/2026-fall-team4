@@ -70,12 +70,12 @@
 }
 
 .page-links a {
-    color: var(--primary-color);
-    text-decoration: none; 
-
+    color: var(--link-color);
+    text-decoration: none;
 }
 
 .page-links a:hover {
+    color: var(--link-hover);
     text-decoration: underline;
 }
 
@@ -86,7 +86,7 @@
     border: none;
     border-radius: 8px;
     background-color: var(--primary-color);
-    color: var(--text-main);
+    color: #ffffff;
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
@@ -148,4 +148,53 @@
     cursor: not-allowed;
     opacity: 0.75;
     background-color: var(--warning-color);
+}
+
+
+.discount-option {
+    margin: 1rem 0;
+}
+
+.discount-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+    .discount-row input {
+        flex: 1;
+        min-width: 0;
+    }
+
+.discount-message {
+    font-size: 0.9rem;
+    margin: 0.5rem 0 0;
+}
+
+.discount-success {
+    color: var(--success-color);
+}
+
+.discount-error {
+    color: var(--danger-color);
+}
+
+.ticket-addon {
+    margin-bottom: 1rem;
+}
+
+    .ticket-addon .ticket-option {
+        margin-bottom: 0.25rem;
+    }
+
+.ticket-option-help {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin: 0;
+    padding-left: 1.75rem;
+}
+
+label.ticket-option-title {
+    cursor: pointer;
 }
