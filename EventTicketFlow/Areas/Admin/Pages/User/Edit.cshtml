@@ -12,16 +12,19 @@
         <div class="grid gap-5">
             <div class="grid gap-2">
                 <label asp-for="Input.Email" class="font-medium"></label>
-                <input asp-for="Input.Email" autocomplete="email" required class="rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 text-(--text-main)" />
-                <span asp-validation-for="Input.Email" class="text-sm text-red-300"></span>
+                <p id="user-email-help" class="text-sm text-(--text-muted)">Enter the user's email address; it also becomes their sign-in name.</p>
+                <input asp-for="Input.Email" autocomplete="email" required aria-describedby="user-email-help" class="rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 text-(--text-main)" />
+                <span asp-validation-for="Input.Email" class="mt-1 block text-sm text-red-300"></span>
             </div>
             <div class="grid gap-2">
                 <label asp-for="Input.PhoneNumber" class="font-medium"></label>
-                <input asp-for="Input.PhoneNumber" autocomplete="tel" class="rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 text-(--text-main)" />
-                <span asp-validation-for="Input.PhoneNumber" class="text-sm text-red-300"></span>
+                <p id="user-phone-help" class="text-sm text-(--text-muted)">Enter a contact phone number, if available.</p>
+                <input asp-for="Input.PhoneNumber" autocomplete="tel" aria-describedby="user-phone-help" class="rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 text-(--text-main)" />
+                <span asp-validation-for="Input.PhoneNumber" class="mt-1 block text-sm text-red-300"></span>
             </div>
             <fieldset class="grid gap-3">
                 <legend class="font-medium">Permissions</legend>
+                <p class="text-sm text-(--text-muted)">Choose which application role permissions to assign.</p>
                 @if (Model.AvailableRoles.Count == 0)
                 {
                     <p class="text-sm text-(--text-muted)">No permissions are currently configured.</p>
@@ -31,12 +34,13 @@
                     <div class="flex flex-wrap gap-4">
                         @foreach (var role in Model.AvailableRoles)
                         {
-                            <label class="flex items-center gap-2">
-                                <input type="checkbox" name="Input.SelectedRoles" value="@role"
+                            <div class="grid gap-1">
+                                <label for="role-@role" class="font-medium">@role</label>
+                                <p id="role-@role-help" class="text-sm text-(--text-muted)">Assign the @role role permissions to this user.</p>
+                                <input id="role-@role" type="checkbox" name="Input.SelectedRoles" value="@role"
                                        checked="@(Model.Input.SelectedRoles.Contains(role, StringComparer.Ordinal))"
-                                       class="accent-(--primary-color)" />
-                                <span>@role</span>
-                            </label>
+                                       aria-describedby="role-@role-help" class="accent-(--primary-color)" />
+                            </div>
                         }
                     </div>
                 }

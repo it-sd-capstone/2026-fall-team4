@@ -124,6 +124,10 @@
     margin-bottom: 1rem;
 }
 
+.ticket-option[hidden] {
+    display: none;
+}
+
 .ticket-option-title {
     align-items: center;
     display: flex;

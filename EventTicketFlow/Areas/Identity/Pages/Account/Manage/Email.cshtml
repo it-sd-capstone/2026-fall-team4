@@ -10,31 +10,31 @@
 <div class="row">
     <div class="col-md-6">
         <form id="email-form" method="post">
-            <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+            <div asp-validation-summary="ModelOnly" class="mb-4 text-sm text-red-300" role="alert"></div>
             @if (Model.IsEmailConfirmed)
             {
-                <div class="form-floating mb-3 input-group">
-                    <label asp-for="Email" class="form-label"></label>
-                    <div class="input-group-append">
-                        <span class="h-100 input-group-text text-success font-weight-bold">?</span>
-                    </div>
-                    <input asp-for="Email" class="form-control" placeholder="Please enter your email." disabled />
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Current email</label>
+                    <p class="form-hint" id="current-email-help">This is the email address currently associated with your account.</p>
+                    <input asp-for="Email" class="form-control" aria-describedby="current-email-help" placeholder="Please enter your email." disabled />
                 </div>
             }
             else
             {
-                <div class="form-floating mb-3">
-                    <label asp-for="Email" class="form-label"></label>
-                    <input asp-for="Email" class="form-control" placeholder="Please enter your email." disabled />
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Current email</label>
+                    <p class="form-hint" id="unconfirmed-email-help">This address is not confirmed yet. Request a verification email to confirm it.</p>
+                    <input asp-for="Email" class="form-control" aria-describedby="unconfirmed-email-help" placeholder="Please enter your email." disabled />
                     <button id="email-verification" type="submit" asp-page-handler="SendVerificationEmail"
                             class="btn btn-link">Send Verification Email</button>
                 </div>
             }
-            <div class="form-floating mb-3">
+            <div class="mb-3">
                 <label asp-for="Input.NewEmail" class="form-label"></label>
-                <span asp-validation-for="Input.NewEmail" class="text-danger"></span>
+                <p class="form-hint" id="new-email-help">Enter the new email address to associate with your account.</p>
                 <input asp-for="Input.NewEmail" class="form-control" autocomplete="email" aria-required="true"
-                       placeholder="Please enter new email." />
+                       aria-describedby="new-email-help" placeholder="Please enter new email." />
+                <span asp-validation-for="Input.NewEmail" class="mt-1 block text-sm text-red-300"></span>
             </div>
             <button id="change-email-button" type="submit" asp-page-handler="ChangeEmail" class="w-100 btn btn-lg btn-primary">Change Email</button>
         </form>
