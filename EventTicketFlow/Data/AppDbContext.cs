@@ -30,8 +30,19 @@ namespace EventTicketFlow.Data
                 .HasForeignKey(p => p.CustomerId).OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Discount>()
-                .HasIndex(d => d.Code)
+                .HasIndex(c => c.Code)
                 .IsUnique();
+
+            modelBuilder.Entity<Category>()
+                .HasIndex(c => c.Name)
+                .IsUnique();
+
+            modelBuilder.Entity<Category>().HasData(
+                new Category { Id = 1, Name = "Entertainment" },
+                new Category { Id = 2, Name = "Festivals" },
+                new Category { Id = 3, Name = "Competitions" },
+                new Category { Id = 4, Name = "Community" }
+            );
         }
 
         public DbSet<Customer> Customers { get; set; }
@@ -40,6 +51,6 @@ namespace EventTicketFlow.Data
         public DbSet<PurchasedTicket> PurchasedTickets { get; set; }
         public DbSet<Settings> Settings { get; set; }
         public DbSet<Discount> Discounts { get; set; }
-
+        public DbSet<Category> Categories { get; set; }
     }
 }

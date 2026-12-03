@@ -41,6 +41,16 @@
 
         <input type="search" name="searchTerm" value="@Model.SearchTerm" placeholder="Search for events here" />
 
+        <select asp-for="CategoryId" data-auto-submit>
+            <option value="">Any Category</option>
+
+            @foreach (var category in Model.Categories)
+            {
+                <option value="@category.Id">@category.Name</option>
+            }
+
+        </select>
+
         <select asp-for="Price" data-auto-submit>
             <option value="">Any Price</option>
             <option value="under25">Under $25</option>
@@ -72,18 +82,18 @@
     <div class="filter-pills">
 
         <a asp-action="Index" asp-route-searchTerm="@Model.SearchTerm" asp-route-price="@Model.Price"
-           asp-route-sort="@Model.Sort" class="filter-pill @(Model.Status == null ? "active" : "")">All</a>
+           asp-route-sort="@Model.Sort" asp-route-categoryId="@Model.CategoryId" class="filter-pill @(Model.Status == null ? "active" : "")">All</a>
             
         <a asp-action="Index" asp-route-status="open" asp-route-searchTerm="@Model.SearchTerm"
-           asp-route-price="@Model.Price" asp-route-sort="@Model.Sort"
+           asp-route-price="@Model.Price" asp-route-sort="@Model.Sort" asp-route-categoryId="@Model.CategoryId"
            class="filter-pill @(Model.Status == "open" ? "active" : "")">Available</a>
 
         <a asp-action="Index" asp-route-status="upcoming" asp-route-searchTerm="@Model.SearchTerm"
-           asp-route-price="@Model.Price" asp-route-sort="@Model.Sort"
+           asp-route-price="@Model.Price" asp-route-sort="@Model.Sort" asp-route-categoryId="@Model.CategoryId"
            class="filter-pill @(Model.Status == "upcoming" ? "active" : "")">Upcoming</a>
 
         <a asp-action="Index" asp-route-status="closed" asp-route-searchTerm="@Model.SearchTerm"
-           asp-route-price="@Model.Price" asp-route-sort="@Model.Sort"
+           asp-route-price="@Model.Price" asp-route-sort="@Model.Sort" asp-route-categoryId="@Model.CategoryId"
            class="filter-pill @(Model.Status == "closed" ? "active" : "")">Closed</a>
 
     </div>

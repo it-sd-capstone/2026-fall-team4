@@ -87,6 +87,49 @@ namespace EventTicketFlow.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("EventTicketFlow.Models.Category", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Entertainment"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Festivals"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Competitions"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Community"
+                        });
+                });
+
             modelBuilder.Entity("EventTicketFlow.Models.Customer", b =>
                 {
                     b.Property<int>("Id")
@@ -179,6 +222,9 @@ namespace EventTicketFlow.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("CategoryId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("CloseDate")
                         .HasColumnType("datetime2");
 
@@ -204,6 +250,8 @@ namespace EventTicketFlow.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
 
                     b.ToTable("Events");
                 });
@@ -459,11 +507,22 @@ namespace EventTicketFlow.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("EventTicketFlow.Models.Event", b =>
+                {
+                    b.HasOne("EventTicketFlow.Models.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId");
+
+                    b.Navigation("Category");
+                });
+
             modelBuilder.Entity("EventTicketFlow.Models.Order", b =>
                 {
-                    b.HasOne("EventTicketFlow.Models.Customer", null)
+                    b.HasOne("EventTicketFlow.Models.Customer", "Customer")
                         .WithMany("Orders")
                         .HasForeignKey("CustomerId");
+
+                    b.Navigation("Customer");
                 });
 
             modelBuilder.Entity("EventTicketFlow.Models.PurchasedTicket", b =>
@@ -474,7 +533,7 @@ namespace EventTicketFlow.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("EventTicketFlow.Models.Order", null)
+                    b.HasOne("EventTicketFlow.Models.Order", "Order")
                         .WithMany("Tickets")
                         .HasForeignKey("OrderId");
 
@@ -485,6 +544,8 @@ namespace EventTicketFlow.Migrations
                         .IsRequired();
 
                     b.Navigation("Customer");
+
+                    b.Navigation("Order");
 
                     b.Navigation("TicketType");
                 });

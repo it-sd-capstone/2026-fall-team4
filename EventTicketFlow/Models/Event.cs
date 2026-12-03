@@ -24,5 +24,9 @@ namespace EventTicketFlow.Models
         [Display(Name = "Max Tickets")]
         public int MaxTickets { get; set; }
 
+        [Display(Name = "Category")]
+        public int? CategoryId { get; set; }
+        public Category? Category { get; set; }
+
     }
 }

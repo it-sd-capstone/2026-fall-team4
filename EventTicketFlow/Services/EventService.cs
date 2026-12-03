@@ -12,7 +12,7 @@ namespace EventTicketFlow.Services
             _context = context;
         }
 
-        public List<EventCardViewModel> SearchEvents(string? searchTerm, string? status, string? price, string? sort)
+        public List<EventCardViewModel> SearchEvents(string? searchTerm, string? status, string? price, string? sort, int? categoryId)
         {
             var events = _context.Events.AsQueryable();
 
@@ -59,6 +59,11 @@ namespace EventTicketFlow.Services
                                        e.Id && t.GeneralPrice > 75));
             }
 
+            if (categoryId.HasValue)
+            {
+                events = events.Where(e => e.CategoryId == categoryId);
+            }
+
             // Sort list desc or asc by price
             if (sort == "priceLowToHigh")
             {
@@ -101,6 +106,11 @@ namespace EventTicketFlow.Services
                 .OrderBy(e => e.CloseDate);
 
             return ToCards(openEvents).FirstOrDefault();
+        }
+
+        public List<Category> GetCategories()
+        {
+            return _context.Categories.OrderBy(c => c.Name).ToList();
         }
 
 
