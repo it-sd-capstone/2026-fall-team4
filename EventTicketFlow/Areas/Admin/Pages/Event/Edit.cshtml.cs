@@ -40,6 +40,20 @@ public class EditModel : PageModel
     public async Task<IActionResult> OnPostAsync()
     {
         ModelState.Remove("Event.CreatedBy");
+        if (Event.OpenDate == default)
+        {
+            ModelState.AddModelError("Event.OpenDate", "Choose a valid event start date and time.");
+        }
+
+        if (Event.CloseDate == default)
+        {
+            ModelState.AddModelError("Event.CloseDate", "Choose a valid event end date and time.");
+        }
+        else if (Event.OpenDate != default && Event.CloseDate <= Event.OpenDate)
+        {
+            ModelState.AddModelError("Event.CloseDate", "The event end must be after the event start.");
+        }
+
         if (!ModelState.IsValid)
         {
             return Page();
@@ -53,7 +67,6 @@ public class EditModel : PageModel
 
         existingEvent.EventName = Event.EventName;
         existingEvent.EventDescription = Event.EventDescription;
-        existingEvent.EventCreated = Event.EventCreated;
         existingEvent.OpenDate = Event.OpenDate;
         existingEvent.CloseDate = Event.CloseDate;
         existingEvent.MaxTickets = Event.MaxTickets;

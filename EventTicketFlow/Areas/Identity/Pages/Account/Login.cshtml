@@ -13,27 +13,32 @@
         </div>
 
         <form id="account" method="post">
-            <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
+            <div asp-validation-summary="ModelOnly" class="mb-4 text-sm text-red-300" role="alert"></div>
 
             <div class="form-group">
                 <label asp-for="Input.Email" class="form-label">Email</label>
-                <input asp-for="Input.Email" class="form-input" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                <span asp-validation-for="Input.Email" class="validation-error"></span>
+                <input asp-for="Input.Email" class="form-input" autocomplete="username" aria-required="true"
+                       aria-describedby="login-email-help" placeholder="name@example.com" />
+                <span asp-validation-for="Input.Email" class="mt-1 block text-sm text-red-300"></span>
             </div>
 
             <div class="form-group">
+                <label asp-for="Input.Password" class="form-label">Password</label>
+                <input asp-for="Input.Password" class="form-input" autocomplete="current-password" aria-required="true"
+                       aria-describedby="login-password-help" placeholder="Enter your password" />
+                <span asp-validation-for="Input.Password" class="mt-1 block text-sm text-red-300"></span>
                 <div class="form-label-row">
-                    <label asp-for="Input.Password" class="form-label">Password</label>
                     <a id="forgot-password" asp-page="./ForgotPassword">Forgot Your Password?</a>
                 </div>
-                <input asp-for="Input.Password" class="form-input" autocomplete="current-password" aria-required="true" placeholder="Enter your password" />
-                <span asp-validation-for="Input.Password" class="validation-error"></span>
             </div>
 
-            <label asp-for="Input.RememberMe" class="form-check-row">
-                <input asp-for="Input.RememberMe" />
-                <span>@Html.DisplayNameFor(m => m.Input.RememberMe)</span>
-            </label>
+            <div class="form-group flex items-center justify-between">
+                <div class="block">
+                    <label asp-for="Input.RememberMe" class="form-label">Remember me</label>
+                    <p class="form-hint" id="remember-me-help">Keep this account remembered on this device.</p>
+                </div>
+                <input asp-for="Input.RememberMe" aria-describedby="remember-me-help" />
+            </div>
 
             <button id="login-submit" type="submit" class="btn-primary-full">Log In</button>
 

@@ -17,6 +17,12 @@ public class CreateModel : PageModel
 
     public IActionResult OnGet()
     {
+        Event = new Event
+        {
+            OpenDate = DateTime.Now,
+            CloseDate = DateTime.Now.AddDays(1),
+            MaxTickets = 1
+        };
         return Page();
     }
 
@@ -32,8 +38,23 @@ public class CreateModel : PageModel
         }
 
         Event.Id = 0;
+        Event.EventCreated = DateTime.Now;
         Event.CreatedBy = userName;
         ModelState.Remove("Event.CreatedBy");
+        if (Event.OpenDate == default)
+        {
+            ModelState.AddModelError("Event.OpenDate", "Choose a valid event start date and time.");
+        }
+
+        if (Event.CloseDate == default)
+        {
+            ModelState.AddModelError("Event.CloseDate", "Choose a valid event end date and time.");
+        }
+        else if (Event.OpenDate != default && Event.CloseDate <= Event.OpenDate)
+        {
+            ModelState.AddModelError("Event.CloseDate", "The event end must be after the event start.");
+        }
+
         if (!ModelState.IsValid)
         {
             return Page();

@@ -101,34 +101,34 @@
 
                 <div class="ticket-addon">
                     <div class="ticket-option">
-                        <input type="checkbox" id="vipCheckbox" name="IsVip" value="true"
-                               aria-describedby="vipHelp" />
-
-                        <p class="ticket-option-title">VIP Access</p>
-                        <p class="ticket-price">(+@ticketType?.VipPrice.ToString("C") per ticket)</p>
+                        <div>
+                            <label for="vipCheckbox" class="ticket-option-title">VIP Access</label>
+                            <p id="vipHelp" class="ticket-option-help">
+                                Add VIP entry and premium viewing or seating for @ticketType?.VipPrice.ToString("C") per ticket.
+                            </p>
+                        </div>
+                        <input type="checkbox" id="vipCheckbox" name="IsVip" value="true" aria-describedby="vipHelp" />
                     </div>
-                    <p id="vipHelp" class="ticket-option-help">
-                        This option grants VIP entrance's and has a premium viewing/seating section!
-                    </p>
                 </div>
 
                 <div class="ticket-addon">
                     <div class="ticket-option">
-                        <input type="checkbox" id="fastTrackCheckbox" name="IsFastTrack" value="true"
-                               aria-describedby="fastTrackHelp" />
-                        <p class="ticket-option-title">Fast Track</p>
-                        <p class="ticket-price">(+@ticketType?.FastTrackPrice.ToString("C") per ticket)</p>
+                        <div>
+                            <label for="fastTrackCheckbox" class="ticket-option-title">Fast Track</label>
+                            <p id="fastTrackHelp" class="ticket-option-help">
+                                Skip regular lines for the event and concessions for @ticketType?.FastTrackPrice.ToString("C") per ticket.
+                            </p>
+                        </div>
+                        <input type="checkbox" id="fastTrackCheckbox" name="IsFastTrack" value="true" aria-describedby="fastTrackHelp" />
                     </div>
-                    <p id="fastTrackHelp" class="ticket-option-help">
-                        This option allows you to skip the regular lines for the main event and for any concessions!
-                    </p>
                 </div>
 
                 <div class="discount-option">
                     <label for="discountCode" class="ticket-option-title">Discount Code</label>
+                    <p id="discount-code-help" class="ticket-option-help">Enter a valid code and apply it to update your ticket total.</p>
 
                     <div class="discount-row">
-                        <input id="discountCode" type="text" maxlength="50" autocomplete="off" placeholder="Enter code" />
+                        <input id="discountCode" type="text" maxlength="50" autocomplete="off" placeholder="Enter code" aria-describedby="discount-code-help" />
                         <button type="button" id="applyDiscountButton">Apply</button>
                     </div>
 
