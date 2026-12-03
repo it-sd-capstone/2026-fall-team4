@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using EventTicketFlow.Models;
 using EventTicketFlow.Data;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace EventTicketFlow.Pages.EventPages;
 
@@ -23,6 +24,7 @@ public class CreateModel : PageModel
             CloseDate = DateTime.Now.AddDays(1),
             MaxTickets = 1
         };
+        LoadCategories();
         return Page();
     }
 
@@ -55,6 +57,11 @@ public class CreateModel : PageModel
             ModelState.AddModelError("Event.CloseDate", "The event end must be after the event start.");
         }
 
+        if (Event.CategoryId is null)
+        {
+            ModelState.AddModelError("Event.CategoryId", "Choose a category.");
+        }
+
         if (!ModelState.IsValid)
         {
             return Page();
@@ -64,5 +71,11 @@ public class CreateModel : PageModel
         await _context.SaveChangesAsync();
 
         return RedirectToPage("./Index");
+    }
+
+    private void LoadCategories()
+    {
+        ViewData["Categories"] = new SelectList(_context.Categories
+            .OrderBy(c => c.Name), "Id", "Name");
     }
 }
