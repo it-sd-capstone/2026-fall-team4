@@ -76,6 +76,14 @@ namespace EventTicketFlow.Services
             {
                 events = events.OrderBy(e => e.EventName);
             }
+            else if (sort == "nameDescending")
+            {
+                events = events.OrderByDescending(e => e.EventName);
+            }
+            else if (sort == "dateLatest")
+            {
+                events = events.OrderByDescending(e => e.OpenDate);
+            }
             else // sort by date starting with soonest
             {
                 events = events.OrderBy(e => e.OpenDate);
