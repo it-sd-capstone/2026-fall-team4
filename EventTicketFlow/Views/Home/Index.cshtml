@@ -3,31 +3,31 @@
     ViewData["Title"] = "Home Page";
 }
 
-@* Big Event Card*@
-<section class="big-card">
-    <div class="big-card-heading">
-        <h1>Put a Big Event Here</h1>
-        <p>Put a Big Events Description Here</p>
-    </div>
-
     @if (Model.FeaturedEvent != null)
     {
-        <a class="big-card-feature" asp-controller="Event" asp-action="Details" asp-route-id="@Model.FeaturedEvent.Id">
-            <div class="big-card-image">
-                <span class="event-status event-status-@Model.FeaturedEvent.Status">Featured</span>
+        <section class="big-card">
+            @* Big Event Card*@
+            <div class="big-card-heading">
+                <h1>Ending Soon</h1>
+                <p>Sales for this event are closing soon, get your tickets now!</p>
             </div>
 
-            <div class="big-card-info">
-                <span class="big-card-label">@Model.FeaturedEvent.StatusText</span>
-                <h2>@Model.FeaturedEvent.EventName</h2>
-                <p>@Model.FeaturedEvent.EventDescription</p>
-                <p>@Model.FeaturedEvent.DateText</p>
-                <p>@Model.FeaturedEvent.PriceText</p>
-                <span>View Event <span hidden="true"></span></span>
-            </div>
-        </a>
+            <a class="big-card-feature" asp-controller="Event" asp-action="Details" asp-route-id="@Model.FeaturedEvent.Id">
+                <div class="big-card-image">
+                    <span class="event-status event-status-@Model.FeaturedEvent.Status">Featured</span>
+                </div>
+
+                <div class="big-card-info">
+                    <span class="big-card-label">@Model.FeaturedEvent.StatusText</span>
+                    <h2>@Model.FeaturedEvent.EventName</h2>
+                    <p>@Model.FeaturedEvent.EventDescription</p>
+                    <p>@Model.FeaturedEvent.DateText</p>
+                    <p>@Model.FeaturedEvent.PriceText</p>
+                    <span>View Event <span hidden="true"></span></span>
+                </div>
+            </a>
+        </section>
     }
-</section>
 
 @*Search and filtering*@
 <section class="event-search">
@@ -113,6 +113,7 @@ else
                 </div>
 
                 <p class="event-card-description">@card.EventDescription</p>
+                <p class="event-card-start">@card.StartDateText</p>
                 <p class="event-card-date">@card.DateText</p>
                 <p class="event-card-price">@card.PriceText</p>
             </a>
