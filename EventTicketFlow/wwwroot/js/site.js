@@ -1,4 +1,13 @@
 ﻿document.addEventListener('DOMContentLoaded', () => {
+    const firstFieldError = document.querySelector('form [data-valmsg-for].field-validation-error');
+    const fieldName = firstFieldError?.getAttribute('data-valmsg-for');
+    const form = firstFieldError?.closest('form');
+    const invalidField = fieldName && form
+        ? Array.from(form.elements).find(field => field.name === fieldName && field.type !== 'hidden' && !field.disabled)
+        : null;
+
+    invalidField?.focus();
+
     const toggleBtn = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
     const htmlElement = document.documentElement;

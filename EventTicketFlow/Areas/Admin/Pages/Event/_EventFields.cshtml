@@ -2,20 +2,28 @@
 
 <div class="grid gap-5">
     <div class="grid gap-2 md:grid-cols-[12rem_1fr] md:items-start">
-        <label asp-for="EventName" class="font-medium md:pt-3"></label>
+        <div class="md:pt-3">
+            <label asp-for="EventName" class="font-medium"></label>
+            <p id="event-name-help" class="mt-1 text-sm text-(--text-muted)">Enter the event name shown to customers.</p>
+        </div>
+
         <div>
             <input asp-for="EventName" maxlength="100" required aria-label="Event Name"
-                   aria-describedby="event-name-error" placeholder="Enter the name of the event"
+                   aria-describedby="event-name-help event-name-error" placeholder="Enter the name of the event"
                    class="w-full box-border rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 text-(--text-main) focus:outline-2 focus:outline-offset-2 focus:outline-(--primary-color)" />
             <span id="event-name-error" asp-validation-for="EventName" class="mt-1 block text-sm text-red-300"></span>
         </div>
     </div>
+
     <div class="grid gap-2 md:grid-cols-[12rem_1fr] md:items-start">
-        <label asp-for="EventDescription" class="font-medium md:pt-3"></label>
+        <div class="md:pt-3">
+            <label asp-for="EventDescription" class="font-medium"></label>
+            <p id="event-description-help" class="mt-1 text-sm text-(--text-muted)">Summarize what customers can expect at the event.</p>
+        </div>
         <div>
             <textarea asp-for="EventDescription" rows="4" required aria-label="Event Description"
-                      aria-describedby="event-description-error" placeholder="Describe the event"
-                      class="w-full box-border rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 resize-y text-(--text-main) focus:outline-2 focus:outline-offset-2 focus:outline-(--primary-color)">
+                      aria-describedby="event-description-help event-description-error" placeholder="Describe the event"
+                      class="w-full min-h-24 box-border rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 resize-y text-(--text-main) focus:outline-2 focus:outline-offset-2 focus:outline-(--primary-color)">
             </textarea>
             <span id="event-description-error" asp-validation-for="EventDescription"
                   class="mt-1 block text-sm text-red-300">
@@ -23,19 +31,12 @@
         </div>
     </div>
     <div class="grid gap-2 md:grid-cols-[12rem_1fr] md:items-start">
-        <label asp-for="EventCreated" class="font-medium md:pt-3"></label>
-        <div>
-            <input asp-for="EventCreated" required aria-label="Event Created" aria-describedby="event-created-error"
-                   placeholder="Select the creation date and time"
-                   class="w-full box-border rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 text-(--text-main) focus:outline-2 focus:outline-offset-2 focus:outline-(--primary-color)" />
-            <span id="event-created-error" asp-validation-for="EventCreated" class="mt-1 block text-sm text-red-300">
-            </span>
+        <div class="md:pt-3">
+            <label asp-for="OpenDate" class="font-medium"></label>
+            <p id="open-date-help" class="mt-1 text-sm text-(--text-muted)">Choose when the event begins.</p>
         </div>
-    </div>
-    <div class="grid gap-2 md:grid-cols-[12rem_1fr] md:items-start">
-        <label asp-for="OpenDate" class="font-medium md:pt-3"></label>
         <div>
-            <input asp-for="OpenDate" required aria-label="Open Date" aria-describedby="open-date-error"
+            <input asp-for="OpenDate" type="datetime-local" required aria-label="Open Date" aria-describedby="open-date-help open-date-error"
                    placeholder="Select the opening date and time"
                    class="w-full box-border rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 text-(--text-main) focus:outline-2 focus:outline-offset-2 focus:outline-(--primary-color)" />
             <span id="open-date-error" asp-validation-for="OpenDate" class="mt-1 block text-sm text-red-300">
@@ -43,9 +44,12 @@
         </div>
     </div>
     <div class="grid gap-2 md:grid-cols-[12rem_1fr] md:items-start">
-        <label asp-for="CloseDate" class="font-medium md:pt-3"></label>
+        <div class="md:pt-3">
+            <label asp-for="CloseDate" class="font-medium"></label>
+            <p id="close-date-help" class="mt-1 text-sm text-(--text-muted)">Choose when the event ends.</p>
+        </div>
         <div>
-            <input asp-for="CloseDate" required aria-label="Close Date" aria-describedby="close-date-error"
+            <input asp-for="CloseDate" type="datetime-local" min="@Model.OpenDate.ToString("yyyy-MM-ddTHH:mm")" required aria-label="Close Date" aria-describedby="close-date-help close-date-error"
                    placeholder="Select the closing date and time"
                    class="w-full box-border rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 text-(--text-main) focus:outline-2 focus:outline-offset-2 focus:outline-(--primary-color)" />
             <span id="close-date-error" asp-validation-for="CloseDate" class="mt-1 block text-sm text-red-300">
@@ -53,13 +57,25 @@
         </div>
     </div>
     <div class="grid gap-2 md:grid-cols-[12rem_1fr] md:items-start">
-        <label asp-for="MaxTickets" class="font-medium md:pt-3"></label>
+        <div class="md:pt-3">
+            <label asp-for="MaxTickets" class="font-medium"></label>
+            <p id="max-tickets-help" class="mt-1 text-sm text-(--text-muted)">Set the total number of tickets available.</p>
+        </div>
         <div>
-            <input asp-for="MaxTickets" min="1" step="1" required aria-label="Max Tickets"
-                   aria-describedby="max-tickets-error" placeholder="Enter the maximum number of tickets"
+            <input asp-for="MaxTickets" type="number" min="1" max="2147483647" step="1" required aria-label="Max Tickets"
+                   aria-describedby="max-tickets-help max-tickets-error" placeholder="Enter the maximum number of tickets"
                    class="w-full box-border rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 text-(--text-main) focus:outline-2 focus:outline-offset-2 focus:outline-(--primary-color)" />
             <span id="max-tickets-error" asp-validation-for="MaxTickets" class="mt-1 block text-sm text-red-300">
             </span>
         </div>
     </div>
 </div>
+
+<script>
+    const eventOpenDateInput = document.getElementById('Event_OpenDate');
+    const eventCloseDateInput = document.getElementById('Event_CloseDate');
+
+    eventOpenDateInput.addEventListener('input', function () {
+        eventCloseDateInput.min = eventOpenDateInput.value;
+    });
+</script>
