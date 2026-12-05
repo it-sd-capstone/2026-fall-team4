@@ -28,6 +28,8 @@
 
         <div asp-validation-summary="ModelOnly" class="mb-4 text-sm text-red-300" role="alert"></div>
 
+        <p class="mt-1 block text-sm text-red-300">All fields below are required before placing your order</p>
+
         <section class="event-information">
 
             <h2>Customer Information</h2>
@@ -63,14 +65,66 @@
             <div class="form-group">
                 <label asp-for="State" class="form-label"></label>
                 <p class="form-hint" id="state-help">Enter the billing state or province.</p>
-                <input asp-for="State" class="form-control" aria-describedby="state-help" />
+                <select asp-for="State" class="form-control" aria-describedby="state-help">
+                    <option value="">Select a State</option>
+                    <option value="AL">AL - Alabama</option>
+                    <option value="AK">AK - Alaska</option>
+                    <option value="AZ">AZ - Arizona</option>
+                    <option value="AR">AR - Arkansas</option>
+                    <option value="CA">CA - California</option>
+                    <option value="CO">CO - Colorado</option>
+                    <option value="CT">CT - Connecticut</option>
+                    <option value="DE">DE - Delaware</option>
+                    <option value="FL">FL - Florida</option>
+                    <option value="GA">GA - Georgia</option>
+                    <option value="HI">HI - Hawaii</option>
+                    <option value="ID">ID - Idaho</option>
+                    <option value="IL">IL - Illinois</option>
+                    <option value="IN">IN - Indiana</option>
+                    <option value="IA">IA - Iowa</option>
+                    <option value="KS">KS - Kansas</option>
+                    <option value="KY">KY - Kentucky</option>
+                    <option value="LA">LA - Louisiana</option>
+                    <option value="ME">ME - Maine</option>
+                    <option value="MD">MD - Maryland</option>
+                    <option value="MA">MA - Massachusetts</option>
+                    <option value="MI">MI - Michigan</option>
+                    <option value="MN">MN - Minnesota</option>
+                    <option value="MS">MS - Mississippi</option>
+                    <option value="MO">MO - Missouri</option>
+                    <option value="MT">MT - Montana</option>
+                    <option value="NE">NE - Nebraska</option>
+                    <option value="NV">NV - Nevada</option>
+                    <option value="NH">NH - New Hampshire</option>
+                    <option value="NJ">NJ - New Jersey</option>
+                    <option value="NM">NM - New Mexico</option>
+                    <option value="NY">NY - New York</option>
+                    <option value="NC">NC - North Carolina</option>
+                    <option value="ND">ND - North Dakota</option>
+                    <option value="OH">OH - Ohio</option>
+                    <option value="OK">OK - Oklahoma</option>
+                    <option value="OR">OR - Oregon</option>
+                    <option value="PA">PA - Pennsylvania</option>
+                    <option value="RI">RI - Rhode Island</option>
+                    <option value="SC">SC - South Carolina</option>
+                    <option value="SD">SD - South Dakota</option>
+                    <option value="TN">TN - Tennessee</option>
+                    <option value="TX">TX - Texas</option>
+                    <option value="UT">UT - Utah</option>
+                    <option value="VT">VT - Vermont</option>
+                    <option value="VA">VA - Virginia</option>
+                    <option value="WA">WA - Washington</option>
+                    <option value="WV">WV - West Virginia</option>
+                    <option value="WI">WI - Wisconsin</option>
+                    <option value="WY">WY - Wyoming</option>
+                </select>
                 <span asp-validation-for="State" class="mt-1 block text-sm text-red-300"></span>
             </div>
 
             <div class="form-group">
                 <label asp-for="Zip" class="form-label"></label>
                 <p class="form-hint" id="zip-help">Enter the billing postal or ZIP code.</p>
-                <input asp-for="Zip" class="form-control" aria-describedby="zip-help" />
+                <input asp-for="Zip" maxlength="10" class="form-control" aria-describedby="zip-help" />
                 <span asp-validation-for="Zip" class="mt-1 block text-sm text-red-300"></span>
             </div>
 
@@ -135,25 +189,31 @@
             <div class="form-group">
                 <label asp-for="CardNumber" class="form-label"></label>
                 <p class="form-hint" id="card-number-help">Enter the payment card number.</p>
-                <input asp-for="CardNumber" class="form-control" aria-describedby="card-number-help" />
+                <input asp-for="CardNumber" maxlength="19" class="form-control" aria-describedby="card-number-help" />
                 <span asp-validation-for="CardNumber" class="mt-1 block text-sm text-red-300"></span>
             </div>
 
             <div class="form-group">
                 <label asp-for="ExpirationDate" class="form-label"></label>
                 <p class="form-hint" id="expiration-date-help">Enter the card expiration date.</p>
-                <input asp-for="ExpirationDate" class="form-control" aria-describedby="expiration-date-help" />
+                <input asp-for="ExpirationDate"
+                    type="month"class="form-control" aria-describedby="expiration-date-help"
+                    min="@DateTime.Today.ToString("yyyy-MM")"
+                    max="@DateTime.Today.AddYears(20).ToString("yyyy-MM")"/>
                 <span asp-validation-for="ExpirationDate" class="mt-1 block text-sm text-red-300"></span>
             </div>
 
             <div class="form-group">
                 <label asp-for="CVV" class="form-label"></label>
-                <p class="form-hint" id="cvv-help">Enter the security code on the card.</p>
-                <input asp-for="CVV" class="form-control" aria-describedby="cvv-help" />
+                <p class="form-hint" id="cvv-help">Enter the 3 or 4 digit security code on the card.</p>
+                <input asp-for="CVV" class="form-control" 
+                    maxlength="4" inputmode="numeric"
+                    aria-describedby="cvv-help" />
                 <span asp-validation-for="CVV" class="mt-1 block text-sm text-red-300"></span>
             </div>
 
             <div class="g-recaptcha" data-sitekey="@Model.RecaptchaSiteKey"></div>
+            <span asp-validation-for="RecaptchaResponse" class="mt-1 block text-sm text-red-300"></span>
 
         </section>
 

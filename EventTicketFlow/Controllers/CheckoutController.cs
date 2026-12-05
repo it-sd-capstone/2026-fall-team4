@@ -3,6 +3,7 @@ using EventTicketFlow.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using EventTicketFlow.Services;
+using Microsoft.AspNetCore.Identity;
 
 namespace EventTicketFlow.Controllers
 
@@ -11,11 +12,18 @@ namespace EventTicketFlow.Controllers
     {
 
         private readonly AppDbContext _context;
+        private readonly UserManager<ApplicationUser> _applicationUser;
+        private readonly DiscountService _discountService;
+        private readonly NotificationEmailService _notificationEmailService;
 
-        public CheckoutController(AppDbContext context)
+        public CheckoutController(AppDbContext context, UserManager<ApplicationUser> applicationUser, DiscountService discountService, NotificationEmailService notificationEmailService)
         {
             _context = context;
+            _applicationUser = applicationUser;
+            _discountService = discountService;
+            _notificationEmailService = notificationEmailService;
         }
+
 
         // Bring in information from Event details into order checkout screen and add up totals
         [HttpPost]
@@ -26,6 +34,7 @@ namespace EventTicketFlow.Controllers
 
             decimal totalCost = ticketType.GeneralPrice;
 
+            // Calculate total cost
             if (isVip)
             {
                 totalCost += ticketType.VipPrice;
@@ -38,6 +47,20 @@ namespace EventTicketFlow.Controllers
 
             totalCost *= quantity;
 
+            // check if discount code exists
+            if (!string.IsNullOrWhiteSpace(discountCode))
+            {
+                var discountResult = _discountService.CheckCode(discountCode);
+
+                // if code is valid adjust total cost
+                if (discountResult.IsValid)
+                {
+                    totalCost = DiscountService.ApplyDiscount(totalCost, discountResult.PercentOff);
+                }
+            }
+            // Get current logged in user
+            var applicationUser = await _applicationUser.GetUserAsync(User);
+
             var checkout = new CheckoutViewModel
             {
                 EventId = eventId,
@@ -48,7 +71,12 @@ namespace EventTicketFlow.Controllers
                 TotalCost = totalCost,
                 EventName = eventInfo.EventName,
                 DiscountCode = discountCode,
-                RecaptchaSiteKey = Environment.GetEnvironmentVariable("RECAPTCHA_SITE_KEY") ?? ""
+                RecaptchaSiteKey = Environment.GetEnvironmentVariable("RECAPTCHA_SITE_KEY") ?? "",
+                ExpirationDate = DateTime.Now,
+
+                // If user logged in populate information for email and phone number fields if they exist
+                Email = applicationUser?.Email ?? "",
+                PhoneNumber = applicationUser?.PhoneNumber ?? ""
             };
 
             // Get reCAPTCHA site key from .env file
@@ -75,7 +103,7 @@ namespace EventTicketFlow.Controllers
 
             if (string.IsNullOrWhiteSpace(token))
             {
-                ModelState.AddModelError(string.Empty, "Please complete the reCAPTCHA verification.");
+                ModelState.AddModelError(nameof(model.RecaptchaResponse), "Please complete the reCAPTCHA verification.");
 
                 return View("Index", model);
             }
@@ -101,12 +129,6 @@ namespace EventTicketFlow.Controllers
                 ModelState.AddModelError(nameof(model.ExpirationDate),"The card has expired.");
             }
 
-            // CVV code validation
-            if (model.CVV.Length < 3 || model.CVV.Length >4)
-            {
-                ModelState.AddModelError(nameof(model.CVV),"CVV must be 3 or 4 digits.");
-            }
-
             // If any validation failed, return to checkout page
             if (!ModelState.IsValid)
             {
@@ -119,7 +141,7 @@ namespace EventTicketFlow.Controllers
             // Create customer if none found
             if (customer == null)
             {
-
+                // Collect customer information
                 customer = new Customer
                 {
                     FirstName = model.FirstName,
@@ -133,7 +155,22 @@ namespace EventTicketFlow.Controllers
                     CheckinUuid = Guid.NewGuid()
                 };
 
+                // Create customer if doesn't exist and save
                 _context.Customers.Add(customer);
+                await _context.SaveChangesAsync();
+            }
+            else
+            {
+                // If customer exists, update current information
+                customer.FirstName = model.FirstName;
+                customer.LastName = model.LastName;
+                customer.Address = model.Address;
+                customer.City = model.City;
+                customer.State = model.State;
+                customer.Zip = model.Zip;
+                customer.PhoneNumber = model.PhoneNumber;
+                customer.Email = model.Email;
+
                 await _context.SaveChangesAsync();
             }
 
@@ -147,11 +184,25 @@ namespace EventTicketFlow.Controllers
                 IsFastTrack = model.IsFastTrack,
                 TotalCost = model.TotalCost,
                 CreatedDate = DateTime.Now,
-                CheckinUUID = customer.CheckinUuid
+                CheckinUUID = Guid.NewGuid()
             };
 
+            // Create ticket record and save changes
             _context.PurchasedTickets.Add(purchasedTicket);
             await _context.SaveChangesAsync();
+
+
+            // Gather information for completed puchase for email
+            await _context.Entry(purchasedTicket)
+                .Reference(t => t.TicketType)
+                .LoadAsync();
+
+            await _context.Entry(purchasedTicket.TicketType)
+                .Reference(t => t.Event)
+                .LoadAsync();
+
+            // Send confirmation email with purchase details
+            await _notificationEmailService.SendPurchaseEmailAsync(customer.Email, purchasedTicket);
 
             return View("Confirmation", model);
         }

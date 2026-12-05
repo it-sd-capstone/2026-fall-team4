@@ -24,22 +24,28 @@ public class NotificationEmailService(IEmailSender sender, ILogger<NotificationE
         "Your Event Ticket Flow password was changed",
         "<p>Your password was changed successfully.</p><p>If you did not make this change, reset your password immediately and contact support.</p>");
 
-    public async Task SendPurchaseEmailsAsync(string email, Order order)
+    public async Task SendPurchaseEmailAsync(string email, PurchasedTicket ticket)
     {
-        if (order.Id <= 0 || order.Tickets.Count == 0 || order.Tickets.Any(ticket =>
-            ticket.Id <= 0 || ticket.Quantity <= 0 || ticket.TicketType?.Event == null))
+        if (ticket.Id <= 0 || ticket.Quantity <= 0 || ticket.TicketType?.Event == null)
         {
-            throw new ArgumentException("A saved order with saved tickets and event details is required.", nameof(order));
+            throw new ArgumentException("A saved order with saved tickets and event details is required.", nameof(ticket));
         }
 
-        var items = string.Join("", order.Tickets.Select(ticket =>
-            $"<li>{HtmlEncoder.Default.Encode(ticket.TicketType!.Event!.EventName)}: {ticket.Quantity} ticket(s), {ticket.TotalCost.ToString("0.00", CultureInfo.InvariantCulture)}</li>"));
-        await sender.SendEmailAsync(email, $"Purchase receipt #{order.Id}",
-            $"<p>Thank you for your purchase.</p><p>Order #{order.Id}</p><ul>{items}</ul><p>Total: {order.total.ToString("0.00", CultureInfo.InvariantCulture)}</p>");
-
-        var tickets = string.Join("", order.Tickets.Select(ticket =>
-            $"<li>{HtmlEncoder.Default.Encode(ticket.TicketType!.Event!.EventName)}: {ticket.Quantity} ticket(s){(ticket.IsVip ? ", VIP" : "")}{(ticket.IsFastTrack ? ", Fast Track" : "")}</li>"));
-        await sender.SendEmailAsync(email, $"Ticket confirmation for order #{order.Id}",
-            $"<p>Your tickets are confirmed.</p><p>Order #{order.Id}</p><ul>{tickets}</ul><p>At the event, provide the name or email used for your purchase to the check-in staff.</p>");
+        await sender.SendEmailAsync(email, $"Ticket Confirmation #{ticket.Id}",
+        $"""
+        <h2>Thank You for Your Purchase!</h2>
+        <p>Your tickets have been successfully reserved.</p>
+        <h3>Order Details</h3>
+        <ul>
+        <li><strong>Event:</strong> {HtmlEncoder.Default.Encode(ticket.TicketType.Event.EventName)}</li>
+        <li><strong>Quantity:</strong> {ticket.Quantity}</li>
+        <li><strong>VIP Access:</strong> {(ticket.IsVip ? "Yes" : "No")}</li>
+        <li><strong>Fast Track:</strong> {(ticket.IsFastTrack ? "Yes" : "No")}</li>
+        <li><strong>Total Paid:</strong> {ticket.TotalCost.ToString("C")}</li>
+        <li><strong>Confirmation Number:</strong> {ticket.CheckinUUID}</li>
+        </ul>
+        <p>Please keep this email for your records.</p>
+        <p>When arriving at the event, provide the email address or confirmation number shown above to event staff.</p>
+        """);
     }
 }

@@ -33,9 +33,11 @@ namespace EventTicketFlow.Models
         [Required]
         public string State { get; set; } = string.Empty;
         [Required]
+        [RegularExpression(@"^\d{5}(-\d{4})?$", ErrorMessage = "Please enter a valid ZIP code.")]
         public string Zip { get; set; } = string.Empty;
         [Required]
         [Phone]
+        [RegularExpression(@"^(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$", ErrorMessage = "Enter a valid US phone number.")]
         [Display(Name = "Phone Number")]
         public string PhoneNumber { get; set; } = string.Empty;
         [Required]
@@ -53,9 +55,11 @@ namespace EventTicketFlow.Models
         [Display(Name = "Expiration Date")]
         public DateTime ExpirationDate { get; set; }
         [Required]
+        [RegularExpression(@"^\d{3,4}$", ErrorMessage = "Enter a valid CVV code.")]
         public string CVV { get; set; } = string.Empty;
         [Display(Name = "Discount Code")]
         public string DiscountCode {  get; set; } = string.Empty;
         public string RecaptchaSiteKey { get; set; } = string.Empty;
+        public string RecaptchaResponse { get; set; } = string.Empty;
     }
 }
