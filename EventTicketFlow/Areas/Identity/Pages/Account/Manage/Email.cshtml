@@ -26,7 +26,9 @@
                     <p class="form-hint" id="unconfirmed-email-help">This address is not confirmed yet. Request a verification email to confirm it.</p>
                     <input asp-for="Email" class="form-control" aria-describedby="unconfirmed-email-help" placeholder="Please enter your email." disabled />
                     <button id="email-verification" type="submit" asp-page-handler="SendVerificationEmail"
-                            class="btn btn-link">Send Verification Email</button>
+                            formnovalidate class="btn btn-link">
+                        Send Verification Email
+                    </button>
                 </div>
             }
             <div class="mb-3">
