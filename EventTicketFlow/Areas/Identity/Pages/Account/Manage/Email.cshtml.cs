@@ -35,42 +35,18 @@ public class EmailModel : PageModel
         _logger = logger;
     }
 
-    /// <summary>
-    ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-    ///     directly from your code. This API may change or be removed in future releases.
-    /// </summary>
     public string? Email { get; set; }
 
-    /// <summary>
-    ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-    ///     directly from your code. This API may change or be removed in future releases.
-    /// </summary>
     public bool IsEmailConfirmed { get; set; }
 
-    /// <summary>
-    ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-    ///     directly from your code. This API may change or be removed in future releases.
-    /// </summary>
     [TempData]
     public string? StatusMessage { get; set; }
 
-    /// <summary>
-    ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-    ///     directly from your code. This API may change or be removed in future releases.
-    /// </summary>
     [BindProperty]
     public InputModel Input { get; set; } = default!;
 
-    /// <summary>
-    ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-    ///     directly from your code. This API may change or be removed in future releases.
-    /// </summary>
     public class InputModel
     {
-        /// <summary>
-        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-        ///     directly from your code. This API may change or be removed in future releases.
-        /// </summary>
         [Required]
         [EmailAddress]
         [Display(Name = "New Email")]
@@ -84,7 +60,7 @@ public class EmailModel : PageModel
 
         Input = new InputModel
         {
-            NewEmail = email!,
+            NewEmail = string.Empty,
         };
 
         IsEmailConfirmed = await _userManager.IsEmailConfirmedAsync(user);
@@ -116,34 +92,45 @@ public class EmailModel : PageModel
             return Page();
         }
 
-        var email = await _userManager.GetEmailAsync(user);
-        if (Input.NewEmail != email)
-        {
-            var userId = await _userManager.GetUserIdAsync(user);
-            var code = await _userManager.GenerateChangeEmailTokenAsync(user, Input.NewEmail);
-            code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
-            try
-            {
-                var callbackUrl = Url.EmailPage(
-                    "/Account/ConfirmEmailChange",
-                    new { area = "Identity", userId = userId, email = Input.NewEmail, code = code });
-                await _emailSender.SendEmailAsync(
-                    Input.NewEmail,
-                    "Confirm your new email address",
-                    $"<p>Confirm your new Event Ticket Flow email address: <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>Confirm email change</a>.</p><p>If you did not request this, you can ignore this email.</p>");
-            }
-            catch (Exception exception)
-            {
-                _logger.LogError(exception, "Unable to send the email change confirmation.");
-                StatusMessage = "The confirmation email could not be sent. Please try again later.";
-                return RedirectToPage();
-            }
+        var currentEmail = await _userManager.GetEmailAsync(user);
+        var newEmail = Input.NewEmail.Trim();
 
-            StatusMessage = "Confirmation link to change email sent. Please check your email.";
+        if (string.Equals(newEmail, currentEmail, StringComparison.OrdinalIgnoreCase))
+        {
+            StatusMessage = "Your email is unchanged.";
             return RedirectToPage();
         }
 
-        StatusMessage = "Your email is unchanged.";
+        // Prevent sending a confirmation link if another account already uses this email
+        var existingUser = await _userManager.FindByEmailAsync(newEmail);
+        if (existingUser != null && existingUser.Id != user.Id)
+        {
+            ModelState.AddModelError("Input.NewEmail", "That email address is already in use by another account.");
+            await LoadAsync(user);
+            return Page();
+        }
+
+        var userId = await _userManager.GetUserIdAsync(user);
+        var code = await _userManager.GenerateChangeEmailTokenAsync(user, newEmail);
+        code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
+        try
+        {
+            var callbackUrl = Url.EmailPage(
+                "/Account/ConfirmEmailChange",
+                new { area = "Identity", userId = userId, email = newEmail, code = code });
+            await _emailSender.SendEmailAsync(
+                newEmail,
+                "Confirm your new email address",
+                $"<p>Confirm your new Event Ticket Flow email address: <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>Confirm email change</a>.</p><p>If you did not request this, you can ignore this email.</p>");
+        }
+        catch (Exception exception)
+        {
+            _logger.LogError(exception, "Unable to send the email change confirmation.");
+            StatusMessage = "Error: The confirmation email could not be sent. Please try again later.";
+            return RedirectToPage();
+        }
+
+        StatusMessage = "Confirmation link to change email sent. Please check your email.";
         return RedirectToPage();
     }
 
@@ -155,14 +142,14 @@ public class EmailModel : PageModel
             return NotFound($"Unable to load user with ID '{_userManager.GetUserId(User)}'.");
         }
 
-        if (!ModelState.IsValid)
-        {
-            await LoadAsync(user);
-            return Page();
-        }
-
         var userId = await _userManager.GetUserIdAsync(user);
         var email = await _userManager.GetEmailAsync(user);
+        if (string.IsNullOrWhiteSpace(email))
+        {
+            StatusMessage = "Error: Your account does not have an email address to verify.";
+            return RedirectToPage();
+        }
+
         var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
         code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
         try
@@ -171,14 +158,14 @@ public class EmailModel : PageModel
                 "/Account/ConfirmEmail",
                 new { area = "Identity", userId = userId, code = code });
             await _emailSender.SendEmailAsync(
-                email!,
+                email,
                 "Confirm your email",
                 $"<p>Confirm your Event Ticket Flow email address: <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>Confirm your email</a>.</p>");
         }
         catch (Exception exception)
         {
             _logger.LogError(exception, "Unable to send the email verification.");
-            StatusMessage = "The verification email could not be sent. Please try again later.";
+            StatusMessage = "Error: The verification email could not be sent. Please try again later.";
             return RedirectToPage();
         }
 
