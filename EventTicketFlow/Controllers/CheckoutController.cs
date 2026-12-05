@@ -60,7 +60,17 @@ namespace EventTicketFlow.Controllers
             }
             // Get current logged in user
             var applicationUser = await _applicationUser.GetUserAsync(User);
+           
+            // Create customer variable placeholder
+            Customer? customer = null;
 
+            // If application user is logged in and has an email assigned
+            if (applicationUser != null && !string.IsNullOrEmpty(applicationUser.Email))
+            {
+                customer = await _context.Customers.FirstOrDefaultAsync(c => c.Email == applicationUser.Email);
+            }
+
+            // Populate event infomation into checkout variable
             var checkout = new CheckoutViewModel
             {
                 EventId = eventId,
@@ -74,9 +84,18 @@ namespace EventTicketFlow.Controllers
                 RecaptchaSiteKey = Environment.GetEnvironmentVariable("RECAPTCHA_SITE_KEY") ?? "",
                 ExpirationDate = DateTime.Now,
 
-                // If user logged in populate information for email and phone number fields if they exist
+                // If user logged in has existing customer data, populate it into the model otherwise leave the fields blank
+                FirstName = customer?.FirstName ?? "",
+                LastName = customer?.LastName ?? "",
+                Address = customer?.Address ?? "",
+                City = customer?.City ?? "",
+                State = customer?.State ?? "",
+                Zip = customer?.Zip ?? "",
+
+                // Use email and phone number from logged in applicaiton user
                 Email = applicationUser?.Email ?? "",
                 PhoneNumber = applicationUser?.PhoneNumber ?? ""
+
             };
 
             // Get reCAPTCHA site key from .env file
@@ -161,7 +180,7 @@ namespace EventTicketFlow.Controllers
             }
             else
             {
-                // If customer exists, update current information
+                // If customer exists, update current information from current order
                 customer.FirstName = model.FirstName;
                 customer.LastName = model.LastName;
                 customer.Address = model.Address;
