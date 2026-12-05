@@ -1,20 +1,21 @@
 ﻿using EventTicketFlow.Data;
 using EventTicketFlow.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using EventTicketFlow.Services;
 
 namespace EventTicketFlow.Controllers
-
 {
     public class CheckoutController : Controller
     {
-
         private readonly AppDbContext _context;
+        private readonly UserManager<ApplicationUser> _userManager;
 
-        public CheckoutController(AppDbContext context)
+        public CheckoutController(AppDbContext context, UserManager<ApplicationUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         // Bring in information from Event details into order checkout screen and add up totals
@@ -38,6 +39,10 @@ namespace EventTicketFlow.Controllers
 
             totalCost *= quantity;
 
+            // Pre-fill email from the currently logged-in account if available
+            var currentUser = await _userManager.GetUserAsync(User);
+            var defaultEmail = currentUser?.Email ?? User.Identity?.Name ?? string.Empty;
+
             var checkout = new CheckoutViewModel
             {
                 EventId = eventId,
@@ -47,7 +52,8 @@ namespace EventTicketFlow.Controllers
                 IsFastTrack = isFastTrack,
                 TotalCost = totalCost,
                 EventName = eventInfo.EventName,
-                DiscountCode = discountCode,
+                Email = defaultEmail,
+                DiscountCode = discountCode ?? string.Empty,
                 RecaptchaSiteKey = Environment.GetEnvironmentVariable("RECAPTCHA_SITE_KEY") ?? ""
             };
 
@@ -69,7 +75,7 @@ namespace EventTicketFlow.Controllers
             {
                 return View("Index", model);
             }
-            
+
             // reCAPTCHA validation
             string token = Request.Form["g-recaptcha-response"]!;
 
@@ -90,7 +96,7 @@ namespace EventTicketFlow.Controllers
 
             if (!responseString.Contains("\"success\": true"))
             {
-                ModelState.AddModelError(string.Empty,"reCAPTCHA verification failed.");
+                ModelState.AddModelError(string.Empty, "reCAPTCHA verification failed.");
 
                 return View("Index", model);
             }
@@ -98,13 +104,13 @@ namespace EventTicketFlow.Controllers
             // Expiration Date Validation
             if (model.ExpirationDate < DateTime.Today)
             {
-                ModelState.AddModelError(nameof(model.ExpirationDate),"The card has expired.");
+                ModelState.AddModelError(nameof(model.ExpirationDate), "The card has expired.");
             }
 
             // CVV code validation
-            if (model.CVV.Length < 3 || model.CVV.Length >4)
+            if (model.CVV.Length < 3 || model.CVV.Length > 4)
             {
-                ModelState.AddModelError(nameof(model.CVV),"CVV must be 3 or 4 digits.");
+                ModelState.AddModelError(nameof(model.CVV), "CVV must be 3 or 4 digits.");
             }
 
             // If any validation failed, return to checkout page
@@ -119,7 +125,6 @@ namespace EventTicketFlow.Controllers
             // Create customer if none found
             if (customer == null)
             {
-
                 customer = new Customer
                 {
                     FirstName = model.FirstName,
@@ -127,8 +132,8 @@ namespace EventTicketFlow.Controllers
                     Address = model.Address,
                     City = model.City,
                     State = model.State,
-                    Zip = model.Zip,
-                    PhoneNumber = model.PhoneNumber,
+                    Zip = model.Zip.Trim(),
+                    PhoneNumber = model.PhoneNumber?.Trim() ?? string.Empty,
                     Email = model.Email,
                     CheckinUuid = Guid.NewGuid()
                 };
