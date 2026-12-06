@@ -119,7 +119,7 @@ else
 }
 
 @section Scripts {
-    <script>
+    <script nonce="@(Context.Items["CspNonce"])">
         // This will rerun the form when a dropdown is changed, so the user doesn't have to click the search button
         document.querySelectorAll('[data-auto-submit]').forEach(function (dropdown) {
             dropdown.addEventListener('change', function () {

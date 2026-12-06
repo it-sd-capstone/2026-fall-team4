@@ -8,6 +8,10 @@
 
     invalidField?.focus();
 
+    document.querySelectorAll('[data-dismiss-alert]').forEach(button => {
+        button.addEventListener('click', () => button.closest('.alert-popout')?.remove());
+    });
+
     const toggleBtn = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
     const htmlElement = document.documentElement;

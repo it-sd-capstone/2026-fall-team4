@@ -6,7 +6,7 @@
     <title>@ViewData["Title"] - Event Ticket Flow</title>
     <link rel="icon" type="image/svg+xml" href="~/favicon.svg" asp-append-version="true" />
     <link rel="alternate icon" type="image/x-icon" href="~/favicon.ico" asp-append-version="true" />
-    <script>
+    <script nonce="@(Context.Items["CspNonce"])">
         (function () {
             const savedTheme = localStorage.getItem('etf-theme') || 'dark';
             document.documentElement.setAttribute('data-theme', savedTheme);

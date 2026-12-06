@@ -169,7 +169,7 @@
 
 @section Scripts
 {
-    <script>
+    <script nonce="@(Context.Items["CspNonce"])">
 
         // map variables from view
         const quantityInput = document.getElementById('quantity');
