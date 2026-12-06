@@ -33,11 +33,12 @@ namespace EventTicketFlow.Models
         [Required]
         public string State { get; set; } = string.Empty;
         [Required]
+        [Display(Name = "ZIP Code")]
+        [RegularExpression(@"^\d{5}(-\d{4})?$", ErrorMessage = "Please enter a valid 5-digit or 9-digit ZIP code (e.g., 54701 or 54701-1234).")]
         public string Zip { get; set; } = string.Empty;
-        [Required]
-        [Phone]
+        [Phone(ErrorMessage = "Please enter a valid phone number.")]
         [Display(Name = "Phone Number")]
-        public string PhoneNumber { get; set; } = string.Empty;
+        public string? PhoneNumber { get; set; }
         [Required]
         [EmailAddress]
         public string Email { get; set; } = string.Empty;
@@ -55,7 +56,7 @@ namespace EventTicketFlow.Models
         [Required]
         public string CVV { get; set; } = string.Empty;
         [Display(Name = "Discount Code")]
-        public string DiscountCode {  get; set; } = string.Empty;
+        public string DiscountCode { get; set; } = string.Empty;
         public string RecaptchaSiteKey { get; set; } = string.Empty;
     }
 }
