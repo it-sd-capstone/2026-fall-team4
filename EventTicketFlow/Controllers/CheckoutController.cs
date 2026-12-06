@@ -1,25 +1,23 @@
 ﻿using EventTicketFlow.Data;
 using EventTicketFlow.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using EventTicketFlow.Services;
-using Microsoft.AspNetCore.Identity;
 
 namespace EventTicketFlow.Controllers
-
 {
     public class CheckoutController : Controller
     {
-
         private readonly AppDbContext _context;
-        private readonly UserManager<ApplicationUser> _applicationUser;
+        private readonly UserManager<ApplicationUser> _userManager;
         private readonly DiscountService _discountService;
         private readonly NotificationEmailService _notificationEmailService;
 
-        public CheckoutController(AppDbContext context, UserManager<ApplicationUser> applicationUser, DiscountService discountService, NotificationEmailService notificationEmailService)
+        public CheckoutController(AppDbContext context, UserManager<ApplicationUser> userManager, DiscountService discountService, NotificationEmailService notificationEmailService)
         {
             _context = context;
-            _applicationUser = applicationUser;
+            _userManager = userManager;
             _discountService = discountService;
             _notificationEmailService = notificationEmailService;
         }
@@ -59,7 +57,7 @@ namespace EventTicketFlow.Controllers
                 }
             }
             // Get current logged in user
-            var applicationUser = await _applicationUser.GetUserAsync(User);
+            var applicationUser = await _userManager.GetUserAsync(User);
            
             // Create customer variable placeholder
             Customer? customer = null;
@@ -70,7 +68,7 @@ namespace EventTicketFlow.Controllers
                 customer = await _context.Customers.FirstOrDefaultAsync(c => c.Email == applicationUser.Email);
             }
 
-            // Populate event infomation into checkout variable
+            // Populate event information into checkout variable
             var checkout = new CheckoutViewModel
             {
                 EventId = eventId,
@@ -80,7 +78,7 @@ namespace EventTicketFlow.Controllers
                 IsFastTrack = isFastTrack,
                 TotalCost = totalCost,
                 EventName = eventInfo.EventName,
-                DiscountCode = discountCode,
+                DiscountCode = discountCode ?? string.Empty,
                 RecaptchaSiteKey = Environment.GetEnvironmentVariable("RECAPTCHA_SITE_KEY") ?? "",
                 ExpirationDate = DateTime.Now,
 
@@ -92,8 +90,8 @@ namespace EventTicketFlow.Controllers
                 State = customer?.State ?? "",
                 Zip = customer?.Zip ?? "",
 
-                // Use email and phone number from logged in applicaiton user
-                Email = applicationUser?.Email ?? "",
+                // Use email and phone number from logged in application user
+                Email = applicationUser?.Email ?? User.Identity?.Name ?? "",
                 PhoneNumber = applicationUser?.PhoneNumber ?? ""
 
             };
@@ -116,7 +114,7 @@ namespace EventTicketFlow.Controllers
             {
                 return View("Index", model);
             }
-            
+
             // reCAPTCHA validation
             string token = Request.Form["g-recaptcha-response"]!;
 
@@ -137,7 +135,7 @@ namespace EventTicketFlow.Controllers
 
             if (!responseString.Contains("\"success\": true"))
             {
-                ModelState.AddModelError(string.Empty,"reCAPTCHA verification failed.");
+                ModelState.AddModelError(string.Empty, "reCAPTCHA verification failed.");
 
                 return View("Index", model);
             }
@@ -145,7 +143,7 @@ namespace EventTicketFlow.Controllers
             // Expiration Date Validation
             if (model.ExpirationDate < DateTime.Today)
             {
-                ModelState.AddModelError(nameof(model.ExpirationDate),"The card has expired.");
+                ModelState.AddModelError(nameof(model.ExpirationDate), "The card has expired.");
             }
 
             // If any validation failed, return to checkout page
@@ -163,14 +161,14 @@ namespace EventTicketFlow.Controllers
                 // Collect customer information
                 customer = new Customer
                 {
-                    FirstName = model.FirstName,
-                    LastName = model.LastName,
-                    Address = model.Address,
-                    City = model.City,
-                    State = model.State,
-                    Zip = model.Zip,
-                    PhoneNumber = model.PhoneNumber,
-                    Email = model.Email,
+                    FirstName = model.FirstName.Trim(),
+                    LastName = model.LastName.Trim(),
+                    Address = model.Address.Trim(),
+                    City = model.City.Trim(),
+                    State = model.State.Trim(),
+                    Zip = model.Zip.Trim(),
+                    PhoneNumber = model.PhoneNumber?.Trim() ?? string.Empty,
+                    Email = model.Email.Trim(),
                     CheckinUuid = Guid.NewGuid()
                 };
 
@@ -187,7 +185,7 @@ namespace EventTicketFlow.Controllers
                 customer.City = model.City;
                 customer.State = model.State;
                 customer.Zip = model.Zip;
-                customer.PhoneNumber = model.PhoneNumber;
+                customer.PhoneNumber = model.PhoneNumber ?? string.Empty;
                 customer.Email = model.Email;
 
                 await _context.SaveChangesAsync();
@@ -214,7 +212,8 @@ namespace EventTicketFlow.Controllers
             await _context.SaveChangesAsync();
 
 
-            // Gather information for completed puchase for email
+
+            // Gather information for completed purchase for email
             await _context.Entry(purchasedTicket)
                 .Reference(t => t.TicketType)
                 .LoadAsync();

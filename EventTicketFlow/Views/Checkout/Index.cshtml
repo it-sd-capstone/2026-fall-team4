@@ -123,14 +123,14 @@
 
             <div class="form-group">
                 <label asp-for="Zip" class="form-label"></label>
-                <p class="form-hint" id="zip-help">Enter the billing postal or ZIP code.</p>
-                <input asp-for="Zip" maxlength="10" class="form-control" aria-describedby="zip-help" />
+                <p class="form-hint" id="zip-help">Enter a 5-digit or 9-digit U.S. ZIP code (e.g., 54701 or 54701-1234).</p>
+                <input asp-for="Zip" class="form-control" maxlength="10" placeholder="54701" aria-describedby="zip-help" />
                 <span asp-validation-for="Zip" class="mt-1 block text-sm text-red-300"></span>
             </div>
 
             <div class="form-group">
                 <label asp-for="PhoneNumber" class="form-label"></label>
-                <p class="form-hint" id="phone-help">Enter a phone number for order updates.</p>
+                <p class="form-hint" id="phone-help">Optional — enter a phone number for order updates.</p>
                 <input asp-for="PhoneNumber" class="form-control" aria-describedby="phone-help" />
                 <span asp-validation-for="PhoneNumber" class="mt-1 block text-sm text-red-300"></span>
             </div>
