@@ -42,6 +42,7 @@ public class EditModel : PageModel
     // For more details, see https://aka.ms/RazorPagesCRUD.
     public async Task<IActionResult> OnPostAsync()
     {
+        ModelState.Remove("Event.Owner");
         ModelState.Remove("Event.CreatedBy");
         if (Event.OpenDate == default)
         {

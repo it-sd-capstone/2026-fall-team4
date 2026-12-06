@@ -44,6 +44,7 @@ public class CreateModel : PageModel
         Event.EventCreated = DateTime.Now;
         Event.CreatedBy = userName;
         Event.Owner = _context.Users.FirstOrDefault(u => u.UserName == userName);
+        ModelState.Remove("Event.Owner");
         ModelState.Remove("Event.CreatedBy");
         if (Event.OpenDate == default)
         {
