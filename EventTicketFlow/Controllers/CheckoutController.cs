@@ -127,14 +127,14 @@ namespace EventTicketFlow.Controllers
             {
                 customer = new Customer
                 {
-                    FirstName = model.FirstName,
-                    LastName = model.LastName,
-                    Address = model.Address,
-                    City = model.City,
-                    State = model.State,
+                    FirstName = model.FirstName.Trim(),
+                    LastName = model.LastNameTrim(),
+                    Address = model.AddressTrim(),
+                    City = model.CityTrim(),
+                    State = model.StateTrim(),
                     Zip = model.Zip.Trim(),
                     PhoneNumber = model.PhoneNumber?.Trim() ?? string.Empty,
-                    Email = model.Email,
+                    Email = model.EmailTrim(),
                     CheckinUuid = Guid.NewGuid()
                 };
 
