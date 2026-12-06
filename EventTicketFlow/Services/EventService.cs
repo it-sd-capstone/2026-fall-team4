@@ -125,6 +125,7 @@ namespace EventTicketFlow.Services
                 EventDescription = e.EventDescription,
                 OpenDate = e.OpenDate,
                 CloseDate = e.CloseDate,
+                PhotoFileName = e.Photo != null ? e.Photo.FileName : null,
                 GeneralPrice = _context.TicketTypes
                     .Where(t => t.EventId == e.Id)
                     .Select(t => (decimal?)t.GeneralPrice)

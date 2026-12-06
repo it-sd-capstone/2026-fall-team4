@@ -81,6 +81,21 @@
                 return "No Price Information";
             }
         }
+
+        public string? PhotoFileName { get; set; }
+
+        // The pictures path or null if there is no picture for the event
+        public string? ImageUrl
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(PhotoFileName))
+                {
+                    return null;
+                }
+                return "/images/events/" + PhotoFileName;
+            }
+        }
     }
      
 }

@@ -13,9 +13,13 @@
             </div>
 
             <a class="big-card-feature" asp-controller="Event" asp-action="Details" asp-route-id="@Model.FeaturedEvent.Id">
-                <div class="big-card-image">
-                    <span class="event-status event-status-@Model.FeaturedEvent.Status">Featured</span>
-                </div>
+            <div class="big-card-image">
+                @if (Model.FeaturedEvent.ImageUrl != null)
+                {
+                    <img src="@Model.FeaturedEvent.ImageUrl" alt="" />
+                }
+                <span class="event-status event-status-@Model.FeaturedEvent.Status">Featured</span>
+            </div>
 
                 <div class="big-card-info">
                     <span class="big-card-label">@Model.FeaturedEvent.StatusText</span>
@@ -114,6 +118,10 @@ else
         {
             <a class="event-card text-decoration-none" asp-controller="Event" asp-action="Details" asp-route-id="@card.Id">
                 <div class="event-card-image">
+                    @if (card.ImageUrl != null)
+                    {
+                        <img src="@card.ImageUrl" alt="@card.EventName" />
+                    }
                     <span class="event-status event-status-@card.Status">@card.StatusText</span>
                 </div>
 
