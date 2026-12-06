@@ -30,3 +30,19 @@
         updateIcon(nextTheme);
     });
 });
+
+// Opens and closes the navbar menu on phones
+document.addEventListener('DOMContentLoaded', () => {
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    if (!navToggle || !navMenu) return;
+
+    navToggle.addEventListener('click', () => {
+        const isOpen = navMenu.classList.toggle('open');
+
+        navToggle.setAttribute('aria-expanded', isOpen);
+        navToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+        navToggle.textContent = isOpen ? '✕' : '☰';
+    });
+});
