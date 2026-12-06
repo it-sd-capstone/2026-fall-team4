@@ -28,5 +28,9 @@ namespace EventTicketFlow.Models
         public int? CategoryId { get; set; }
         public Category? Category { get; set; }
 
+        [Display(Name = "Photo")]
+        public int? PhotoId { get; set; }
+        public Photo? Photo { get; set; }
+
     }
 }
