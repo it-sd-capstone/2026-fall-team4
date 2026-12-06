@@ -21,7 +21,7 @@ public class EventController : Controller
             return NotFound();
         }
 
-        var eventItem = await _context.Events.FirstOrDefaultAsync(e => e.Id == id);
+        var eventItem = await _context.Events.Include(e => e.Photo).FirstOrDefaultAsync(e => e.Id == id);
 
         if (eventItem == null)
         {

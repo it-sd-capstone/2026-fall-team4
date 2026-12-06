@@ -12,7 +12,7 @@ namespace EventTicketFlow.Services
             _context = context;
         }
 
-        public List<EventCardViewModel> SearchEvents(string? searchTerm, string? status, string? price, string? sort)
+        public List<EventCardViewModel> SearchEvents(string? searchTerm, string? status, string? price, string? sort, int? categoryId)
         {
             var events = _context.Events.AsQueryable();
 
@@ -59,6 +59,11 @@ namespace EventTicketFlow.Services
                                        e.Id && t.GeneralPrice > 75));
             }
 
+            if (categoryId.HasValue)
+            {
+                events = events.Where(e => e.CategoryId == categoryId);
+            }
+
             // Sort list desc or asc by price
             if (sort == "priceLowToHigh")
             {
@@ -75,6 +80,14 @@ namespace EventTicketFlow.Services
             else if (sort == "name")
             {
                 events = events.OrderBy(e => e.EventName);
+            }
+            else if (sort == "nameDescending")
+            {
+                events = events.OrderByDescending(e => e.EventName);
+            }
+            else if (sort == "dateLatest")
+            {
+                events = events.OrderByDescending(e => e.OpenDate);
             }
             else // sort by date starting with soonest
             {
@@ -95,6 +108,11 @@ namespace EventTicketFlow.Services
             return ToCards(openEvents).FirstOrDefault();
         }
 
+        public List<Category> GetCategories()
+        {
+            return _context.Categories.OrderBy(c => c.Name).ToList();
+        }
+
 
 
         // Makes the events cards
@@ -107,6 +125,7 @@ namespace EventTicketFlow.Services
                 EventDescription = e.EventDescription,
                 OpenDate = e.OpenDate,
                 CloseDate = e.CloseDate,
+                PhotoFileName = e.Photo != null ? e.Photo.FileName : null,
                 GeneralPrice = _context.TicketTypes
                     .Where(t => t.EventId == e.Id)
                     .Select(t => (decimal?)t.GeneralPrice)
