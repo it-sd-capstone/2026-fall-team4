@@ -122,8 +122,34 @@
 
         <div class="detail-row">
             <p class="detail-label">Expiration Date</p>
-            <p>@Model.ExpirationDate.ToShortDateString()</p>
+            <p>@Model.ExpirationDate.ToString("MM/yyyy")</p>
+        </div>
+
+    </section>
+
+    <br />
+
+    <section class="event-information">
+
+        <h2>Your Ticket</h2>
+
+        <p>
+            Keep this confirmation number and QR code available when arriving
+            at the event.
+        </p>
+
+        <div id="qrCode"></div>
+        <div id="qrCodeData" data-url="@Model.ticketUUID"></div>
+
+        <div class="detail-row">
+            <p class="detail-label">Confirmation Number</p>
+            <p>@Model.ticketUUID</p>
         </div>
 
     </section>
 </div>
+
+@section Scripts {
+    <script src="~/lib/davidshimjs-qrcodejs/qrcode.min.js"></script>
+    <script src="~/js/qr.js"></script>
+}
