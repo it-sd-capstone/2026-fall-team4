@@ -59,7 +59,12 @@ namespace EventTicketFlow.Models
         public string CVV { get; set; } = string.Empty;
         [Display(Name = "Discount Code")]
         public string DiscountCode {  get; set; } = string.Empty;
+
+        // Recaptcha info
         public string RecaptchaSiteKey { get; set; } = string.Empty;
         public string RecaptchaResponse { get; set; } = string.Empty;
+
+        // Ticket uuid of purchase
+        public Guid ticketUUID { get; set; }
     }
 }

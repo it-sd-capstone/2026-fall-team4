@@ -206,6 +206,9 @@ namespace EventTicketFlow.Controllers
                 CheckinUUID = Guid.NewGuid()
             };
 
+            // Get UUID for purchased ticket and add to view model for confirmation page
+            model.ticketUUID = purchasedTicket.CheckinUUID;
+
             // Create ticket record and save changes
             _context.PurchasedTickets.Add(purchasedTicket);
             await _context.SaveChangesAsync();
