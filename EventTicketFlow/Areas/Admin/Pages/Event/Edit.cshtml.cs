@@ -79,6 +79,7 @@ public class EditModel : PageModel
         existingEvent.CloseDate = Event.CloseDate;
         existingEvent.MaxTickets = Event.MaxTickets;
         existingEvent.CategoryId = Event.CategoryId;
+        existingEvent.PhotoId = Event.PhotoId;
 
         try
         {
@@ -103,6 +104,8 @@ public class EditModel : PageModel
     {
         ViewData["Categories"] = new SelectList(_context.Categories
             .OrderBy(c => c.Name), "Id", "Name");
+        ViewData["Photos"] = new SelectList(_context.Photos
+            .OrderBy(p => p.Name), "Id", "Name");
     }
 
     private bool EventExists(int id)

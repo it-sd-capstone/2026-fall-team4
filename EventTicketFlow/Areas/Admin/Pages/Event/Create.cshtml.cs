@@ -64,6 +64,7 @@ public class CreateModel : PageModel
 
         if (!ModelState.IsValid)
         {
+            LoadCategories();
             return Page();
         }
 
@@ -77,5 +78,7 @@ public class CreateModel : PageModel
     {
         ViewData["Categories"] = new SelectList(_context.Categories
             .OrderBy(c => c.Name), "Id", "Name");
+        ViewData["Photos"] = new SelectList(_context.Photos
+            .OrderBy(p => p.Name), "Id", "Name");
     }
 }
