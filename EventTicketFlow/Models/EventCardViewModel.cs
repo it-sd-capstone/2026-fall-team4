@@ -52,13 +52,21 @@
             {
                 if (Status == "upcoming")
                 {
-                    return "Tickets on sale " + OpenDate.ToString("MMM d, yyyy ");
+                    return "Ends " + CloseDate.ToString("MMM d, yyyy ");
                 }
                 if (Status == "closed")
                 {
                     return "Event ended on " + CloseDate.ToString("MMM d, yyyy ");
                 }
                 return "Sale ends on " + CloseDate.ToString("MMM d, yyyy ");
+            }
+        }
+
+        public string StartDateText
+        {
+            get
+            {
+                return "Starts " + OpenDate.ToString("ddd, MMM d, yyyy 'at' h:mm tt");
             }
         }
 
@@ -71,6 +79,21 @@
                     return "From $" + GeneralPrice.Value.ToString("0.00");
                 }
                 return "No Price Information";
+            }
+        }
+
+        public string? PhotoFileName { get; set; }
+
+        // The pictures path or null if there is no picture for the event
+        public string? ImageUrl
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(PhotoFileName))
+                {
+                    return null;
+                }
+                return "/images/events/" + PhotoFileName;
             }
         }
     }

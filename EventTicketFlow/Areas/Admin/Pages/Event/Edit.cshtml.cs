@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using EventTicketFlow.Models;
 using EventTicketFlow.Data;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace EventTicketFlow.Pages.EventPages;
 
@@ -32,6 +33,7 @@ public class EditModel : PageModel
         }
 
         Event = eventEntity;
+        LoadCategories();
         return Page();
     }
 
@@ -54,8 +56,14 @@ public class EditModel : PageModel
             ModelState.AddModelError("Event.CloseDate", "The event end must be after the event start.");
         }
 
+        if (Event.CategoryId is null)
+        {
+            ModelState.AddModelError("Event.CategoryId", "Choose a category.");
+        }
+
         if (!ModelState.IsValid)
         {
+            LoadCategories();
             return Page();
         }
 
@@ -70,6 +78,8 @@ public class EditModel : PageModel
         existingEvent.OpenDate = Event.OpenDate;
         existingEvent.CloseDate = Event.CloseDate;
         existingEvent.MaxTickets = Event.MaxTickets;
+        existingEvent.CategoryId = Event.CategoryId;
+        existingEvent.PhotoId = Event.PhotoId;
 
         try
         {
@@ -88,6 +98,14 @@ public class EditModel : PageModel
         }
 
         return RedirectToPage("./Index");
+    }
+
+    private void LoadCategories()
+    {
+        ViewData["Categories"] = new SelectList(_context.Categories
+            .OrderBy(c => c.Name), "Id", "Name");
+        ViewData["Photos"] = new SelectList(_context.Photos
+            .OrderBy(p => p.Name), "Id", "Name");
     }
 
     private bool EventExists(int id)

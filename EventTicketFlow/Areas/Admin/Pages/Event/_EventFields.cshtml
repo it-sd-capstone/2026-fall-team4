@@ -69,6 +69,34 @@
             </span>
         </div>
     </div>
+
+    <div class="grid gap-2 md:grid-cols-[12rem_1fr] md:items-start">
+        <div class="md:pt-3">
+            <label asp-for="CategoryId" class="font-medium"></label>
+            <p id="category-help" class="mt-1 text-sm text-(--text-muted)">Choose the category customers can filter by.</p>
+        </div>
+        <div>
+            <select asp-for="CategoryId" asp-items="ViewBag.Categories" required aria-describedby="category-help category-error"
+                    class="w-full box-border rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 text-(--text-main) focus:outline-2 focus:outline-offset-2 focus:outline-(--primary-color)">
+                <option value="">Choose a category</option>
+            </select>
+            <span id="category-error" asp-validation-for="CategoryId" class="mt-1 block text-sm text-red-300"></span>
+        </div>
+    </div>
+    
+    <div class="grid gap-2 md:grid-cols-[12rem_1fr] md:items-start">
+        <div class="md:pt-3">
+            <label asp-for="PhotoId" class="font-medium"></label>
+            <p id="photo-help" class="mt-1 text-sm text-(--text-muted)">Choose the picture shown on the event card and event page.</p>
+        </div>
+        <div>
+            <select asp-for="PhotoId" asp-items="ViewBag.Photos" aria-describedby="photo-help"
+                    class="w-full box-border rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 text-(--text-main) focus:outline-2 focus:outline-offset-2 focus:outline-(--primary-color)">
+                <option value="">No photo</option>
+            </select>
+        </div>
+    </div>
+
 </div>
 
 <script nonce="@(Context.Items["CspNonce"])">

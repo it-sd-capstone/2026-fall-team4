@@ -3,7 +3,13 @@
         <a asp-area="" asp-controller="Home" asp-action="Index" class="brand-logo">
             <img src="~/favicon.svg" alt="" width="24" height="24" /> Event Ticket Flow
         </a>
-        <ul class="nav-links">
+
+        <button type="button" id="nav-toggle" class="nav-toggle"
+                aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+            ☰
+        </button>
+
+        <ul id="nav-menu" class="nav-links">
             <li><a asp-area="" asp-controller="Home" asp-action="Index" class="nav-link">Discover Events</a></li>
             <li><a asp-area="" asp-controller="Home" asp-action="Privacy" class="nav-link">Privacy</a></li>
             @if (User.IsInRole("Admin"))

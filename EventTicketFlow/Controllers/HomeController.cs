@@ -18,7 +18,7 @@ namespace EventTicketFlow.Controllers
             _eventService = eventService;
         }
 
-        public IActionResult Index(string? searchTerm, string? status, string? price, string? sort)
+        public IActionResult Index(string? searchTerm, string? status, string? price, string? sort, int? categoryId)
         {
             HomeViewModel model = new();
 
@@ -26,8 +26,10 @@ namespace EventTicketFlow.Controllers
             model.Status = status;
             model.Price = price;
             model.Sort = sort;
+            model.CategoryId = categoryId;
+            model.Categories = _eventService.GetCategories();
 
-            model.Events = _eventService.SearchEvents(searchTerm, status, price, sort);
+            model.Events = _eventService.SearchEvents(searchTerm, status, price, sort, categoryId);
 
             if (!model.HasFilters)
             {
