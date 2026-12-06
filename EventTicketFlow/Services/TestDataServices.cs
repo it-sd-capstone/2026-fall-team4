@@ -31,6 +31,7 @@ namespace EventTicketFlow.Services
             event1.CloseDate = new DateTime(2026, 12, 12);
             event1.MaxTickets = 250;
             event1.CategoryId = 2;
+            event1.PhotoId = 1;
 
             TicketType ticketType1 = new TicketType();
             ticketType1.Event = event1;
@@ -49,6 +50,7 @@ namespace EventTicketFlow.Services
             event2.CloseDate = new DateTime(2026, 11, 12);
             event2.MaxTickets = 50;
             event2.CategoryId = 1;
+            event2.PhotoId = 2;
 
             TicketType ticketType2 = new TicketType();
             ticketType2.Event = event2;
@@ -67,6 +69,7 @@ namespace EventTicketFlow.Services
             event3.CloseDate = new DateTime(2026, 12, 13);
             event3.MaxTickets = 115;
             event3.CategoryId = 1;
+            event3.PhotoId = 3;
 
             TicketType ticketType3 = new TicketType();
             ticketType3.Event = event3;
@@ -85,6 +88,7 @@ namespace EventTicketFlow.Services
             event4.CloseDate = new DateTime(2027, 5, 1);
             event4.MaxTickets = 1000;
             event4.CategoryId = 2;
+            event4.PhotoId = 4;
 
             TicketType ticketType4 = new TicketType();
             ticketType4.Event = event4;
@@ -103,6 +107,7 @@ namespace EventTicketFlow.Services
             event5.CloseDate = new DateTime(2027, 4, 19);
             event5.MaxTickets = 65;
             event5.CategoryId = 3;
+            event5.PhotoId = 5;
 
             TicketType ticketType5 = new TicketType();
             ticketType5.Event = event5;
@@ -121,6 +126,7 @@ namespace EventTicketFlow.Services
             event6.CloseDate = new DateTime(2027, 3, 14);
             event6.MaxTickets = 20;
             event6.CategoryId = 3;
+            event6.PhotoId = 6;
 
             TicketType ticketType6 = new TicketType();
             ticketType6.Event = event6;
@@ -139,6 +145,7 @@ namespace EventTicketFlow.Services
             event7.CloseDate = new DateTime(2027, 1, 9);
             event7.MaxTickets = 500;
             event7.CategoryId = 4;
+            event7.PhotoId = 7;
 
             TicketType ticketType7 = new TicketType();
             ticketType7.Event = event7;
@@ -157,6 +164,7 @@ namespace EventTicketFlow.Services
             event8.CloseDate = new DateTime(2027, 11, 30);
             event8.MaxTickets = 1500;
             event8.CategoryId = 1;
+            event8.PhotoId = 8;
 
             TicketType ticketType8 = new TicketType();
             ticketType8.Event = event8;
@@ -175,6 +183,7 @@ namespace EventTicketFlow.Services
             event9.CloseDate = new DateTime(2028, 4, 5);
             event9.MaxTickets = 275;
             event9.CategoryId = 3;
+            event9.PhotoId = 9;
 
             TicketType ticketType9 = new TicketType();
             ticketType9.Event = event9;
@@ -193,6 +202,7 @@ namespace EventTicketFlow.Services
             event10.CloseDate = new DateTime(2028, 5, 31);
             event10.MaxTickets = 100;
             event10.CategoryId = 4;
+            event10.PhotoId = 10;
 
             TicketType ticketType10 = new TicketType();
             ticketType10.Event = event10;

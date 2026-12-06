@@ -249,9 +249,14 @@ namespace EventTicketFlow.Migrations
                     b.Property<DateTime>("OpenDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("PhotoId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CategoryId");
+
+                    b.HasIndex("PhotoId");
 
                     b.ToTable("Events");
                 });
@@ -278,6 +283,94 @@ namespace EventTicketFlow.Migrations
                     b.HasIndex("CustomerId");
 
                     b.ToTable("Order");
+                });
+
+            modelBuilder.Entity("EventTicketFlow.Models.Photo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FileName")
+                        .IsUnique();
+
+                    b.ToTable("Photos");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            FileName = "winter-lights-festival.jpg",
+                            Name = "Winter Lights Festival"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            FileName = "comedy-night.jpg",
+                            Name = "Comedy Night"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            FileName = "movie-night.jpg",
+                            Name = "Movie Night"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            FileName = "music-festival.jpg",
+                            Name = "Music Festival"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            FileName = "tortoise-race.jpg",
+                            Name = "Tortoise Race"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            FileName = "sandwich-contest.jpg",
+                            Name = "Sandwich Contest"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            FileName = "card-show.jpg",
+                            Name = "Card Show"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            FileName = "meet-and-greet.jpg",
+                            Name = "Meet and Greet"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            FileName = "tech-showdown.jpg",
+                            Name = "Tech Showdown"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            FileName = "coding-bootcamp.jpg",
+                            Name = "Coding Bootcamp"
+                        });
                 });
 
             modelBuilder.Entity("EventTicketFlow.Models.PurchasedTicket", b =>
@@ -513,7 +606,13 @@ namespace EventTicketFlow.Migrations
                         .WithMany()
                         .HasForeignKey("CategoryId");
 
+                    b.HasOne("EventTicketFlow.Models.Photo", "Photo")
+                        .WithMany()
+                        .HasForeignKey("PhotoId");
+
                     b.Navigation("Category");
+
+                    b.Navigation("Photo");
                 });
 
             modelBuilder.Entity("EventTicketFlow.Models.Order", b =>
