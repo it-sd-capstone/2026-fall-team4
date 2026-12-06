@@ -36,7 +36,14 @@
     </div>
 
     <div class="event-hero">
-        <div class="event-image-placeholder">Event Image</div>
+        @if (Model.Photo != null)
+        {
+            <img class="event-image" src="/images/events/@Model.Photo.FileName" alt="" />
+        }
+        else
+        {
+            <div class="event-image-placeholder">Event Image</div>
+        }
     </div>
 
     <div class="event-details-grid">
