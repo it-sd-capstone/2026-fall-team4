@@ -55,6 +55,7 @@ namespace EventTicketFlow.Models
         [Display(Name = "Expiration Date")]
         public DateTime ExpirationDate { get; set; }
         [Required]
+        [RegularExpression(@"^\d{3,4}$", ErrorMessage = "Enter a valid CVV code.")]
         public string CVV { get; set; } = string.Empty;
         [Display(Name = "Discount Code")]
         public string DiscountCode {  get; set; } = string.Empty;
