@@ -27,7 +27,10 @@ builder.Services.AddTransient<NotificationEmailService>();
 builder.Services.AddAuthorization(options =>
     options.AddPolicy("Admin", policy => policy.RequireRole("Admin")));
 builder.Services.AddRazorPages(options =>
-    options.Conventions.AuthorizeAreaFolder("Admin", "/", "Admin"));
+{
+    options.Conventions.AuthorizeAreaFolder("Admin", "/User", "Admin");
+});
+
 builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = false)
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>();

@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using EventTicketFlow.Data;
+using System.ComponentModel.DataAnnotations;
+using System.Security.Permissions;
 
 namespace EventTicketFlow.Models
 {
@@ -31,6 +33,10 @@ namespace EventTicketFlow.Models
         [Display(Name = "Photo")]
         public int? PhotoId { get; set; }
         public Photo? Photo { get; set; }
+        //[Required]
+        //public Guid OwnerID { get; set; }
+        [Required]
+        public ApplicationUser? Owner { get; set; }
 
     }
 }

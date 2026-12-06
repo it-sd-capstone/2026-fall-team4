@@ -26,7 +26,7 @@ public class CheckInModel : PageModel
 
     public async Task<IActionResult> OnGetAsync(int? id, string? search, string? status)
     {
-        var eventEntity = await _context.Events.AsNoTracking().FirstOrDefaultAsync(item => item.Id == id);
+        var eventEntity = await _context.Events.AsNoTracking().FirstOrDefaultAsync(item => item.Id == id && (item.Owner.UserName == User.Identity.Name || User.IsInRole("Admin")));
         if (eventEntity is null)
         {
             return NotFound();
@@ -70,7 +70,8 @@ public class CheckInModel : PageModel
     {
         var purchases = _context.PurchasedTickets.Where(ticket => ticket.Id == ticketId &&
             ticket.TicketType != null && ticket.TicketType.EventId == id &&
-            (checkIn ? ticket.CheckInDate == null : ticket.CheckInDate != null));
+            (checkIn ? ticket.CheckInDate == null : ticket.CheckInDate != null) && 
+            (ticket.TicketType.Event.Owner.UserName == User.Identity.Name || User.IsInRole("Admin")));
         var checkInDate = checkIn ? DateTime.UtcNow : (DateTime?)null;
         var updated = await purchases.ExecuteUpdateAsync(setters => setters.SetProperty(ticket => ticket.CheckInDate, checkInDate));
 

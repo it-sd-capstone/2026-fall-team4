@@ -12,10 +12,10 @@
         <ul id="nav-menu" class="nav-links">
             <li><a asp-area="" asp-controller="Home" asp-action="Index" class="nav-link">Discover Events</a></li>
             <li><a asp-area="" asp-controller="Home" asp-action="Privacy" class="nav-link">Privacy</a></li>
-            @if (User.IsInRole("Admin"))
+            @if (User.Identity.IsAuthenticated == true)
             {
                 <li>
-                    <a asp-area="Admin" asp-page="/Index" class="nav-link">Admin Index</a>
+                    <a asp-area="Admin" asp-page="/Index" class="nav-link">Dashboard</a>
                 </li>
             }
             <partial name="_LoginPartial" />

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using EventTicketFlow.Models;
 using EventTicketFlow.Data;
+using System.Security.Claims;
 
 namespace EventTicketFlow.Pages.EventPages;
 
@@ -25,9 +26,21 @@ public class IndexModel : PageModel
         const int pageSize = 10;
         Search = search?.Trim();
         var events = _context.Events.AsNoTracking().AsQueryable();
+
+        if (!User.IsInRole("Admin"))
+        {
+            events = events.Where(item => item.Owner.Id == User.FindFirstValue(ClaimTypes.NameIdentifier));
+        }
+
         if (!string.IsNullOrEmpty(Search))
         {
-            events = events.Where(item => item.EventName.Contains(Search));
+            events = events.Where(item =>
+                item.EventName.Contains(Search) ||
+                item.EventDescription.Contains(Search) ||
+                item.Id.ToString().Contains(Search) ||
+                item.OpenDate.ToString().Contains(Search) ||
+                item.CloseDate.ToString().Contains(Search));
+
         }
 
         var count = await events.CountAsync();

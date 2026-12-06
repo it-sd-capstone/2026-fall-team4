@@ -22,7 +22,8 @@ public class CreateModel : PageModel
         {
             OpenDate = DateTime.Now,
             CloseDate = DateTime.Now.AddDays(1),
-            MaxTickets = 1
+            MaxTickets = 1,
+            Owner = _context.Users.Single(u => u.UserName == User.Identity.Name)
         };
         LoadCategories();
         return Page();
@@ -42,6 +43,7 @@ public class CreateModel : PageModel
         Event.Id = 0;
         Event.EventCreated = DateTime.Now;
         Event.CreatedBy = userName;
+        Event.Owner = _context.Users.FirstOrDefault(u => u.UserName == userName);
         ModelState.Remove("Event.CreatedBy");
         if (Event.OpenDate == default)
         {

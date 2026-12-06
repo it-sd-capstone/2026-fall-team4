@@ -1,5 +1,7 @@
 ﻿using EventTicketFlow.Data;
 using EventTicketFlow.Models;
+using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.Blazor;
+using System.Globalization;
 
 namespace EventTicketFlow.Services
 {
@@ -32,6 +34,7 @@ namespace EventTicketFlow.Services
             event1.MaxTickets = 250;
             event1.CategoryId = 2;
             event1.PhotoId = 1;
+  
 
             TicketType ticketType1 = new TicketType();
             ticketType1.Event = event1;

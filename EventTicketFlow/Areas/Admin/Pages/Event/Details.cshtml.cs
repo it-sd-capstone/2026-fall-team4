@@ -30,7 +30,8 @@ public class DetailsModel : PageModel
             return NotFound();
         }
 
-        var eventEntity = await _context.Events.FirstOrDefaultAsync(m => m.Id == id);
+        var eventEntity = await _context.Events.FirstOrDefaultAsync(m => m.Id == id &&
+        (m.Owner.UserName == User.Identity.Name || User.IsInRole("Admin")));
         if (eventEntity is null)
         {
             return NotFound();

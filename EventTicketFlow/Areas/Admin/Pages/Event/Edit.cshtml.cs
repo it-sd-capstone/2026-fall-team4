@@ -26,7 +26,8 @@ public class EditModel : PageModel
             return NotFound();
         }
 
-        var eventEntity = await _context.Events.FirstOrDefaultAsync(m => m.Id == id);
+        var eventEntity = await _context.Events.FirstOrDefaultAsync(m => m.Id == id &&
+        (m.Owner.UserName == User.Identity.Name || User.IsInRole("Admin")));
         if (eventEntity is null)
         {
             return NotFound();
@@ -67,7 +68,8 @@ public class EditModel : PageModel
             return Page();
         }
 
-        var existingEvent = await _context.Events.FindAsync(Event.Id);
+        var existingEvent = await _context.Events.FirstOrDefaultAsync(m => m.Id == Event.Id &&
+        (m.Owner.UserName == User.Identity.Name || User.IsInRole("Admin")));
         if (existingEvent is null)
         {
             return NotFound();
@@ -110,6 +112,7 @@ public class EditModel : PageModel
 
     private bool EventExists(int id)
     {
-        return _context.Events.Any(e => e.Id == id);
+        return _context.Events.Any(m => m.Id == id &&
+        (m.Owner.UserName == User.Identity.Name || User.IsInRole("Admin")));
     }
 }
