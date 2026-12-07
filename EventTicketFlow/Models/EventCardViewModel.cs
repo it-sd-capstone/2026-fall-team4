@@ -84,14 +84,14 @@
 
         public string? PhotoFileName { get; set; }
 
-        // The pictures path or null if there is no picture for the event
+        // The pictures path or a default photo if one isn't selected
         public string? ImageUrl
         {
             get
             {
                 if (string.IsNullOrEmpty(PhotoFileName))
                 {
-                    return null;
+                    return "/images/events/ticket-default.jpg";
                 }
                 return "/images/events/" + PhotoFileName;
             }

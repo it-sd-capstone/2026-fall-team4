@@ -1,0 +1,55 @@
+﻿@model EventTicketFlow.Models.TicketType
+
+<div class="mt-5 grid gap-5">
+    <div class="grid gap-2 md:grid-cols-[12rem_1fr] md:items-start">
+        <div class="md:pt-3">
+            <label asp-for="GeneralPrice" class="font-medium"></label>
+            <p id="general-price-help" class="mt-1 text-sm text-(--text-muted)">Price of one regular ticket.</p>
+        </div>
+        <div>
+            <input asp-for="GeneralPrice" type="number" min="0" max="10000" step="0.01" required
+                   aria-describedby="general-price-help general-price-error"
+                   class="w-full box-border rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 text-(--text-main) focus:outline-2 focus:outline-offset-2 focus:outline-(--primary-color)" />
+            <span id="general-price-error" asp-validation-for="GeneralPrice" class="mt-1 block text-sm text-red-300"></span>
+        </div>
+    </div>
+
+    <div class="grid gap-2 md:grid-cols-[12rem_1fr] md:items-start">
+        <div class="md:pt-3">
+            <label asp-for="VipPrice" class="font-medium"></label>
+            <p id="vip-price-help" class="mt-1 text-sm text-(--text-muted)">Extra cost per ticket for VIP, added to the general price.</p>
+        </div>
+        <div>
+            <input asp-for="VipPrice" type="number" min="0" max="10000" step="0.01" required
+                   aria-describedby="vip-price-help vip-price-error"
+                   class="w-full box-border rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 text-(--text-main) focus:outline-2 focus:outline-offset-2 focus:outline-(--primary-color)" />
+            <span id="vip-price-error" asp-validation-for="VipPrice" class="mt-1 block text-sm text-red-300"></span>
+        </div>
+    </div>
+
+    <div class="grid gap-2 md:grid-cols-[12rem_1fr] md:items-start">
+        <div class="md:pt-3">
+            <label asp-for="FastTrackPrice" class="font-medium"></label>
+            <p id="fast-track-price-help" class="mt-1 text-sm text-(--text-muted)">Extra cost per ticket for FastTrack, added to the general price.</p>
+        </div>
+        <div>
+            <input asp-for="FastTrackPrice" type="number" min="0" max="10000" step="0.01" required
+                   aria-describedby="fast-track-price-help fast-track-price-error"
+                   class="w-full box-border rounded border border-(--border-color) bg-(--bg-card) px-3 py-2 text-(--text-main) focus:outline-2 focus:outline-offset-2 focus:outline-(--primary-color)" />
+            <span id="fast-track-price-error" asp-validation-for="FastTrackPrice" class="mt-1 block text-sm text-red-300"></span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Block negative numbers key from being typed in the price boxes
+    function blockMinus(e) {
+        if (e.key == "-") {
+            e.preventDefault();
+        }
+    }
+
+    document.getElementById("TicketType_GeneralPrice").addEventListener("keydown", blockMinus);
+    document.getElementById("TicketType_VipPrice").addEventListener("keydown", blockMinus);
+    document.getElementById("TicketType_FastTrackPrice").addEventListener("keydown", blockMinus);
+</script>

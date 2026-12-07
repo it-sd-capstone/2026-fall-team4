@@ -21,7 +21,7 @@ public class IndexModel : PageModel
     public int CurrentPage { get; set; }
     public int TotalPages { get; set; }
 
-    public async Task OnGetAsync(string? search, int page = 1)
+    public async Task OnGetAsync(string? search, int pageNumber = 1)
     {
         const int pageSize = 10;
         Search = search?.Trim();
@@ -45,7 +45,7 @@ public class IndexModel : PageModel
 
         var count = await events.CountAsync();
         TotalPages = Math.Max(1, (int)Math.Ceiling(count / (double)pageSize));
-        CurrentPage = Math.Clamp(page, 1, TotalPages);
+        CurrentPage = Math.Clamp(pageNumber, 1, TotalPages);
         Event = await events.OrderBy(item => item.EventName).ThenBy(item => item.Id)
             .Skip((CurrentPage - 1) * pageSize).Take(pageSize).ToListAsync();
     }

@@ -32,6 +32,9 @@ public class CreateModel : PageModel
     [BindProperty]
     public Event Event { get; set; } = default!;
 
+    [BindProperty]
+    public TicketType TicketType { get; set; } = new();
+
     // To protect from overposting attacks, see https://aka.ms/RazorPagesCRUD.
     public async Task<IActionResult> OnPostAsync()
     {
@@ -72,6 +75,12 @@ public class CreateModel : PageModel
         }
 
         _context.Events.Add(Event);
+
+        // Save the prices with the new event and entity framework will save the EventID
+        TicketType.Id = 0;
+        TicketType.Event = Event;
+        _context.TicketTypes.Add(TicketType);
+
         await _context.SaveChangesAsync();
 
         return RedirectToPage("./Index");
