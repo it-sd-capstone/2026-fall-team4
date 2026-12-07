@@ -43,12 +43,28 @@ public class DeleteModel : PageModel
         }
 
         var eventEntity = await _context.Events.FindAsync(id);
-        if (eventEntity is not null)
+        if (eventEntity is null)
+        {
+            return RedirectToPage("./Index");
+        }
+
+        // Events with ticket sales can't be deleted so purchase history is kept
+        bool hasSales = await _context.PurchasedTickets
+            .AnyAsync(p => p.TicketType != null && p.TicketType.EventId == id);
+
+        if (hasSales)
         {
             Event = eventEntity;
-            _context.Events.Remove(Event);
-            await _context.SaveChangesAsync();
+            ModelState.AddModelError(string.Empty, "This event has ticket sales, so it can't be deleted.");
+            return Page();
         }
+
+        // Remove the event's ticket prices first since they point at the event
+        var ticketTypes = _context.TicketTypes.Where(t => t.EventId == id);
+        _context.TicketTypes.RemoveRange(ticketTypes);
+
+        _context.Events.Remove(eventEntity);
+        await _context.SaveChangesAsync();
 
         return RedirectToPage("./Index");
     }
