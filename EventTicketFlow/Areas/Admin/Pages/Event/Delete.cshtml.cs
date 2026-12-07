@@ -25,7 +25,8 @@ public class DeleteModel : PageModel
             return NotFound();
         }
 
-        var eventEntity = await _context.Events.FirstOrDefaultAsync(m => m.Id == id);
+        var eventEntity = await _context.Events.FirstOrDefaultAsync(m => m.Id == id && 
+        (m.Owner.UserName == User.Identity.Name || User.IsInRole("Admin")));
         if (eventEntity is null)
         {
             return NotFound();
@@ -42,6 +43,9 @@ public class DeleteModel : PageModel
             return NotFound();
         }
 
+        var eventEntity = await _context.Events.FirstOrDefaultAsync(m => m.Id == id &&
+        (m.Owner.UserName == User.Identity.Name || User.IsInRole("Admin")));
+        if (eventEntity is not null)
         var eventEntity = await _context.Events.FindAsync(id);
         if (eventEntity is null)
         {

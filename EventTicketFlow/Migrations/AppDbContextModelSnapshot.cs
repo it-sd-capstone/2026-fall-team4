@@ -249,12 +249,18 @@ namespace EventTicketFlow.Migrations
                     b.Property<DateTime>("OpenDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("OwnerId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<int?>("PhotoId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CategoryId");
+
+                    b.HasIndex("OwnerId");
 
                     b.HasIndex("PhotoId");
 
@@ -606,11 +612,19 @@ namespace EventTicketFlow.Migrations
                         .WithMany()
                         .HasForeignKey("CategoryId");
 
+                    b.HasOne("EventTicketFlow.Data.ApplicationUser", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("EventTicketFlow.Models.Photo", "Photo")
                         .WithMany()
                         .HasForeignKey("PhotoId");
 
                     b.Navigation("Category");
+
+                    b.Navigation("Owner");
 
                     b.Navigation("Photo");
                 });

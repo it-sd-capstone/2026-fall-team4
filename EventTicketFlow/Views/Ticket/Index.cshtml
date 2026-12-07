@@ -1,0 +1,24 @@
+﻿@model EventTicketFlow.Models.PurchasedTicket
+
+@{
+    ViewData["Title"] = "Your Ticket";
+}
+
+    <h1>Your Ticket</h1>
+
+    <p><strong>Event: </strong>@Model.TicketType.Event.EventName</p>
+    <p><strong>Quantity: </strong>@Model.Quantity</p>
+    <p><strong>Confirmation Number: </strong>@Model.CheckinUUID</p>
+    <br />
+    <div id="qrCode"></div>
+
+    <div id="qrCodeData" data-url="https://eventticketflow-bsgph3hjerc2e6dq.westus-01.azurewebsites.net/CheckIn/@Model.CheckinUUID"></div>
+
+    <div id="qrCode" class="p-2 bg-white w-fit"></div>
+
+    <div id="qrCodeData" data-url="@Model.CheckinUUID"></div>
+
+@section Scripts {
+    <script src="~/lib/davidshimjs-qrcodejs/qrcode.min.js"></script>
+    <script src="~/js/qr.js"></script>
+}
