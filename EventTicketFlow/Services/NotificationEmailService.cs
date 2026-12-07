@@ -31,6 +31,8 @@ public class NotificationEmailService(IEmailSender sender, ILogger<NotificationE
             throw new ArgumentException("A saved order with saved tickets and event details is required.", nameof(ticket));
         }
 
+        string ticketUrl = $"https://eventticketflow-bsgph3hjerc2e6dq.westus-01.azurewebsites.net/Ticket/{ticket.CheckinUUID}";
+
         await sender.SendEmailAsync(email, $"Ticket Confirmation #{ticket.Id}",
         $"""
         <h2>Thank You for Your Purchase!</h2>
@@ -44,6 +46,9 @@ public class NotificationEmailService(IEmailSender sender, ILogger<NotificationE
         <li><strong>Total Paid:</strong> {ticket.TotalCost.ToString("C")}</li>
         <li><strong>Confirmation Number:</strong> {ticket.CheckinUUID}</li>
         </ul>
+        <h3>Your Ticket</h3>
+        <p>View your ticket and QR code using the link below:</p>
+        <a href="{ticketUrl}">View Ticket QR Code</a>
         <p>Please keep this email for your records.</p>
         <p>When arriving at the event, provide the email address or confirmation number shown above to event staff.</p>
         """);

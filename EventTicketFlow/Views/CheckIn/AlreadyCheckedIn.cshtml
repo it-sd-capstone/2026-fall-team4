@@ -1,0 +1,17 @@
+﻿@model EventTicketFlow.Models.PurchasedTicket
+
+@{
+    ViewData["Title"] = "Already Checked In";
+}
+
+<h1>⚠️ Ticket Already Checked In</h1>
+
+<p><strong>Event:</strong> @Model.TicketType.Event.EventName</p>
+
+<p><strong>Customer:</strong> @Model.Customer.FirstName @Model.Customer.LastName</p>
+
+<p><strong>Email:</strong> @Model.Customer.Email</p>
+
+<p><strong>Quantity:</strong> @Model.Quantity</p>
+
+<p><strong>Previously Checked In:</strong> @Model.CheckInDate?.ToLocalTime().ToString("g")</p>
