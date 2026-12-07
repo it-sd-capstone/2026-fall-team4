@@ -19,6 +19,9 @@ public class EditModel : PageModel
     [BindProperty]
     public Event Event { get; set; } = default!;
 
+    [BindProperty]
+    public TicketType TicketType { get; set; } = new();
+
     public async Task<IActionResult> OnGetAsync(int? id)
     {
         if (id is null)
@@ -30,6 +33,13 @@ public class EditModel : PageModel
         if (eventEntity is null)
         {
             return NotFound();
+        }
+
+        // Load the event's price
+        var ticketType = await _context.TicketTypes.FirstOrDefaultAsync(t => t.EventId == id);
+        if (ticketType != null)
+        {
+            TicketType = ticketType;
         }
 
         Event = eventEntity;
@@ -71,6 +81,21 @@ public class EditModel : PageModel
         if (existingEvent is null)
         {
             return NotFound();
+        }
+
+        // Update the price
+        var existingTicketType = await _context.TicketTypes.FirstOrDefaultAsync(t => t.EventId == existingEvent.Id);
+        if (existingTicketType != null)
+        {
+            existingTicketType.GeneralPrice = TicketType.GeneralPrice;
+            existingTicketType.VipPrice = TicketType.VipPrice;
+            existingTicketType.FastTrackPrice = TicketType.FastTrackPrice;
+        }
+        else
+        {
+            TicketType.Id = 0;
+            TicketType.EventId = existingEvent.Id;
+            _context.TicketTypes.Add(TicketType);
         }
 
         existingEvent.EventName = Event.EventName;
